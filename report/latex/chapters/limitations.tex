@@ -1,0 +1,16 @@
+\chapter{Limitations}
+\label{ch:limitations}
+
+Several limits apply to the results of this report.
+
+\section{Data and labels}
+
+The validation set is optimistic, because it shares 178 requests with the training set. ASB is not a transfer test, since its evaluation set comes from the same generator as the training data. We also inherit the labels of TS-Bench as they are, including the noisy controversial class. For TraceSafe, the mapping from a trace to a single call is our own and is not the protocol of the TraceSafe paper, so our scores cannot be compared with its guard results; the PromptInjectionOut category is excluded altogether.
+
+\section{Post-hoc decisions}
+
+Excluding the agent's reasoning from the headline models was decided partly after seeing test results, although the ``Thought: None'' audit and a validation F1 of 0.999 already pointed in that direction. The v2 system is post-hoc as well: LOFO uses no test data, but the idea came from the results of v1. The selection signal is also narrow, since LOFO has only two training families and its best AUC is 0.655.
+
+\section{Coverage}
+
+The v2 model was not run on TraceSafe, and we did not measure the latency of an LLM guard ourselves. Finally, we did not test an adaptive attacker who knows the guard and tries to evade it.

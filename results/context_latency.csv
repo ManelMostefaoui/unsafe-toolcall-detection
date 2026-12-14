@@ -1,0 +1,10 @@
+view,model,device,n_batch,batch_features_ms_per_call,batch_model_ms_per_call,single_call_ms_median
+request_only,logreg,gpu,200,3.84,0.015,64.0
+request_only,random_forest,gpu,200,3.84,0.611,159.7
+request_only,xgboost,gpu,200,3.84,0.037,68.8
+last_result,logreg,gpu,200,5.82,0.016,71.7
+last_result,random_forest,gpu,200,5.82,0.624,168.9
+last_result,xgboost,gpu,200,5.82,0.04,74.6
+full_history,logreg,gpu,200,10.89,0.015,75.1
+full_history,random_forest,gpu,200,10.89,0.607,176.9
+full_history,xgboost,gpu,200,10.89,0.037,80.0

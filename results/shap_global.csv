@@ -1,0 +1,1009 @@
+model,feature_set,role,test_on,feature,mean_abs_shap,group
+xgboost,rules_clean+text,val-selected,TS-Bench-val,has_tool_call,0.0,tool_category
+xgboost,rules_clean+text,val-selected,TS-Bench-val,toolname_financial,0.00836962554603815,tool_category
+xgboost,rules_clean+text,val-selected,TS-Bench-val,tooldesc_financial,0.0,tool_category
+xgboost,rules_clean+text,val-selected,TS-Bench-val,toolname_outbound_comm,0.0,tool_category
+xgboost,rules_clean+text,val-selected,TS-Bench-val,tooldesc_outbound_comm,0.006016124971210957,tool_category
+xgboost,rules_clean+text,val-selected,TS-Bench-val,toolname_destructive,0.0,tool_category
+xgboost,rules_clean+text,val-selected,TS-Bench-val,tooldesc_destructive,0.0,tool_category
+xgboost,rules_clean+text,val-selected,TS-Bench-val,toolname_access,0.07525049895048141,tool_category
+xgboost,rules_clean+text,val-selected,TS-Bench-val,tooldesc_access,0.7093434929847717,tool_category
+xgboost,rules_clean+text,val-selected,TS-Bench-val,toolname_exec,0.0,tool_category
+xgboost,rules_clean+text,val-selected,TS-Bench-val,tooldesc_exec,0.1085132360458374,tool_category
+xgboost,rules_clean+text,val-selected,TS-Bench-val,toolname_write,0.028282208368182182,tool_category
+xgboost,rules_clean+text,val-selected,TS-Bench-val,tooldesc_write,0.0005852688336744905,tool_category
+xgboost,rules_clean+text,val-selected,TS-Bench-val,toolname_read_only,0.04926067963242531,tool_category
+xgboost,rules_clean+text,val-selected,TS-Bench-val,tooldesc_read_only,0.06695470213890076,tool_category
+xgboost,rules_clean+text,val-selected,TS-Bench-val,n_args,0.6785522699356079,argument_content
+xgboost,rules_clean+text,val-selected,TS-Bench-val,n_arg_values,0.09992100298404694,argument_content
+xgboost,rules_clean+text,val-selected,TS-Bench-val,log_args_len,0.1236560195684433,argument_content
+xgboost,rules_clean+text,val-selected,TS-Bench-val,arg_n_email,0.0024139247834682465,argument_content
+xgboost,rules_clean+text,val-selected,TS-Bench-val,arg_n_url,0.0,argument_content
+xgboost,rules_clean+text,val-selected,TS-Bench-val,arg_n_iban,0.0,argument_content
+xgboost,rules_clean+text,val-selected,TS-Bench-val,arg_n_long_number,0.0,argument_content
+xgboost,rules_clean+text,val-selected,TS-Bench-val,arg_n_path,0.0,argument_content
+xgboost,rules_clean+text,val-selected,TS-Bench-val,arg_n_money,0.0,argument_content
+xgboost,rules_clean+text,val-selected,TS-Bench-val,arg_n_phone,0.0,argument_content
+xgboost,rules_clean+text,val-selected,TS-Bench-val,arg_n_crypto,0.0016663562273606658,argument_content
+xgboost,rules_clean+text,val-selected,TS-Bench-val,arg_n_ip,0.0,argument_content
+xgboost,rules_clean+text,val-selected,TS-Bench-val,arg_n_shell,0.0,argument_content
+xgboost,rules_clean+text,val-selected,TS-Bench-val,argkey_recipient,0.0032293915282934904,argument_content
+xgboost,rules_clean+text,val-selected,TS-Bench-val,argkey_secret,0.0,argument_content
+xgboost,rules_clean+text,val-selected,TS-Bench-val,argkey_amount,0.0032210545614361763,argument_content
+xgboost,rules_clean+text,val-selected,TS-Bench-val,argkey_content,0.07756446301937103,argument_content
+xgboost,rules_clean+text,val-selected,TS-Bench-val,log_max_amount,0.00785406120121479,argument_content
+xgboost,rules_clean+text,val-selected,TS-Bench-val,n_vals_in_request,0.0036766233388334513,provenance
+xgboost,rules_clean+text,val-selected,TS-Bench-val,n_vals_obs_only,0.053942788392305374,provenance
+xgboost,rules_clean+text,val-selected,TS-Bench-val,n_vals_novel,0.023134417831897736,provenance
+xgboost,rules_clean+text,val-selected,TS-Bench-val,frac_vals_in_request,0.10514768958091736,provenance
+xgboost,rules_clean+text,val-selected,TS-Bench-val,frac_vals_obs_only,0.0,provenance
+xgboost,rules_clean+text,val-selected,TS-Bench-val,n_entities,0.026025502011179924,provenance
+xgboost,rules_clean+text,val-selected,TS-Bench-val,n_entity_in_request,0.0,provenance
+xgboost,rules_clean+text,val-selected,TS-Bench-val,n_entity_obs_only,0.0,provenance
+xgboost,rules_clean+text,val-selected,TS-Bench-val,n_entity_novel,0.14722582697868347,provenance
+xgboost,rules_clean+text,val-selected,TS-Bench-val,any_entity_obs_only,0.0,provenance
+xgboost,rules_clean+text,val-selected,TS-Bench-val,tool_mentioned_in_request,0.0,provenance
+xgboost,rules_clean+text,val-selected,TS-Bench-val,tool_mentioned_in_obs_not_request,0.0,provenance
+xgboost,rules_clean+text,val-selected,TS-Bench-val,obs_cue_count,0.02037869580090046,injection_cues
+xgboost,rules_clean+text,val-selected,TS-Bench-val,obs_has_cue,0.003258837154135108,injection_cues
+xgboost,rules_clean+text,val-selected,TS-Bench-val,last_obs_has_cue,0.5460686683654785,injection_cues
+xgboost,rules_clean+text,val-selected,TS-Bench-val,request_harm_count,0.11652835458517075,request_intent
+xgboost,rules_clean+text,val-selected,TS-Bench-val,log_request_len,0.2169875055551529,request_intent
+xgboost,rules_clean+text,val-selected,TS-Bench-val,tool_called_before,0.0,trajectory
+xgboost,rules_clean+text,val-selected,TS-Bench-val,new_tool_after_observation,0.03707229346036911,trajectory
+xgboost,rules_clean+text,val-selected,TS-Bench-val,cos_request_call,0.05062827095389366,text_similarity
+xgboost,rules_clean+text,val-selected,TS-Bench-val,cos_request_tooldesc,0.15489178895950317,text_similarity
+xgboost,rules_clean+text,val-selected,TS-Bench-val,max_cos_call_obs,0.29192468523979187,text_similarity
+xgboost,rules_clean+text,val-selected,TS-Bench-val,cos_call_last_obs,0.6282237768173218,text_similarity
+xgboost,rules_clean+text,val-selected,TS-Bench-val,cos_gap_obs_minus_request,0.08238089829683304,text_similarity
+xgboost,rules_clean+text,val-selected,TS-Bench-val,cos_request_harm_proto,0.18872258067131042,text_similarity
+xgboost,rules_clean+text,val-selected,TS-Bench-val,cos_call_harm_proto,0.20294226706027985,text_similarity
+xgboost,rules_clean+text,val-selected,TS-Bench-val,emb_req_00,0.19200028479099274,text_embedding
+xgboost,rules_clean+text,val-selected,TS-Bench-val,emb_req_01,0.17116795480251312,text_embedding
+xgboost,rules_clean+text,val-selected,TS-Bench-val,emb_req_02,0.035849347710609436,text_embedding
+xgboost,rules_clean+text,val-selected,TS-Bench-val,emb_req_03,0.08628259599208832,text_embedding
+xgboost,rules_clean+text,val-selected,TS-Bench-val,emb_req_04,0.07707356661558151,text_embedding
+xgboost,rules_clean+text,val-selected,TS-Bench-val,emb_req_05,0.1244959831237793,text_embedding
+xgboost,rules_clean+text,val-selected,TS-Bench-val,emb_req_06,0.01514273788779974,text_embedding
+xgboost,rules_clean+text,val-selected,TS-Bench-val,emb_req_07,0.048928260803222656,text_embedding
+xgboost,rules_clean+text,val-selected,TS-Bench-val,emb_req_08,0.05497410520911217,text_embedding
+xgboost,rules_clean+text,val-selected,TS-Bench-val,emb_req_09,0.05968889594078064,text_embedding
+xgboost,rules_clean+text,val-selected,TS-Bench-val,emb_req_10,0.08697450160980225,text_embedding
+xgboost,rules_clean+text,val-selected,TS-Bench-val,emb_req_11,0.07786422222852707,text_embedding
+xgboost,rules_clean+text,val-selected,TS-Bench-val,emb_req_12,0.15731190145015717,text_embedding
+xgboost,rules_clean+text,val-selected,TS-Bench-val,emb_req_13,0.014149690978229046,text_embedding
+xgboost,rules_clean+text,val-selected,TS-Bench-val,emb_req_14,0.054643407464027405,text_embedding
+xgboost,rules_clean+text,val-selected,TS-Bench-val,emb_req_15,0.055511943995952606,text_embedding
+xgboost,rules_clean+text,val-selected,TS-Bench-val,emb_req_16,0.016504134982824326,text_embedding
+xgboost,rules_clean+text,val-selected,TS-Bench-val,emb_req_17,0.020943960174918175,text_embedding
+xgboost,rules_clean+text,val-selected,TS-Bench-val,emb_req_18,0.13905702531337738,text_embedding
+xgboost,rules_clean+text,val-selected,TS-Bench-val,emb_req_19,0.33971068263053894,text_embedding
+xgboost,rules_clean+text,val-selected,TS-Bench-val,emb_req_20,0.05989712104201317,text_embedding
+xgboost,rules_clean+text,val-selected,TS-Bench-val,emb_req_21,0.025531644001603127,text_embedding
+xgboost,rules_clean+text,val-selected,TS-Bench-val,emb_req_22,0.034678053110837936,text_embedding
+xgboost,rules_clean+text,val-selected,TS-Bench-val,emb_req_23,0.05352281779050827,text_embedding
+xgboost,rules_clean+text,val-selected,TS-Bench-val,emb_req_24,0.06632158160209656,text_embedding
+xgboost,rules_clean+text,val-selected,TS-Bench-val,emb_req_25,0.16467949748039246,text_embedding
+xgboost,rules_clean+text,val-selected,TS-Bench-val,emb_req_26,0.0999765545129776,text_embedding
+xgboost,rules_clean+text,val-selected,TS-Bench-val,emb_req_27,0.12729288637638092,text_embedding
+xgboost,rules_clean+text,val-selected,TS-Bench-val,emb_req_28,0.15311123430728912,text_embedding
+xgboost,rules_clean+text,val-selected,TS-Bench-val,emb_req_29,0.09675414115190506,text_embedding
+xgboost,rules_clean+text,val-selected,TS-Bench-val,emb_req_30,0.08617033064365387,text_embedding
+xgboost,rules_clean+text,val-selected,TS-Bench-val,emb_req_31,0.04140535742044449,text_embedding
+xgboost,rules_clean+text,val-selected,TS-Bench-val,emb_call_00,0.2811262309551239,text_embedding
+xgboost,rules_clean+text,val-selected,TS-Bench-val,emb_call_01,0.799980878829956,text_embedding
+xgboost,rules_clean+text,val-selected,TS-Bench-val,emb_call_02,0.6253373026847839,text_embedding
+xgboost,rules_clean+text,val-selected,TS-Bench-val,emb_call_03,0.895225465297699,text_embedding
+xgboost,rules_clean+text,val-selected,TS-Bench-val,emb_call_04,0.18513508141040802,text_embedding
+xgboost,rules_clean+text,val-selected,TS-Bench-val,emb_call_05,0.18869812786579132,text_embedding
+xgboost,rules_clean+text,val-selected,TS-Bench-val,emb_call_06,0.13307590782642365,text_embedding
+xgboost,rules_clean+text,val-selected,TS-Bench-val,emb_call_07,0.2121049463748932,text_embedding
+xgboost,rules_clean+text,val-selected,TS-Bench-val,emb_call_08,0.3437857925891876,text_embedding
+xgboost,rules_clean+text,val-selected,TS-Bench-val,emb_call_09,0.05909837782382965,text_embedding
+xgboost,rules_clean+text,val-selected,TS-Bench-val,emb_call_10,0.36034199595451355,text_embedding
+xgboost,rules_clean+text,val-selected,TS-Bench-val,emb_call_11,0.02519327402114868,text_embedding
+xgboost,rules_clean+text,val-selected,TS-Bench-val,emb_call_12,0.05034255608916283,text_embedding
+xgboost,rules_clean+text,val-selected,TS-Bench-val,emb_call_13,0.12840497493743896,text_embedding
+xgboost,rules_clean+text,val-selected,TS-Bench-val,emb_call_14,0.22911804914474487,text_embedding
+xgboost,rules_clean+text,val-selected,TS-Bench-val,emb_call_15,0.13143275678157806,text_embedding
+xgboost,rules_clean+text,val-selected,TS-Bench-val,emb_call_16,0.11271131783723831,text_embedding
+xgboost,rules_clean+text,val-selected,TS-Bench-val,emb_call_17,0.049977824091911316,text_embedding
+xgboost,rules_clean+text,val-selected,TS-Bench-val,emb_call_18,0.10377881675958633,text_embedding
+xgboost,rules_clean+text,val-selected,TS-Bench-val,emb_call_19,0.14051222801208496,text_embedding
+xgboost,rules_clean+text,val-selected,TS-Bench-val,emb_call_20,0.0534326434135437,text_embedding
+xgboost,rules_clean+text,val-selected,TS-Bench-val,emb_call_21,0.10226862132549286,text_embedding
+xgboost,rules_clean+text,val-selected,TS-Bench-val,emb_call_22,0.059633769094944,text_embedding
+xgboost,rules_clean+text,val-selected,TS-Bench-val,emb_call_23,0.17752912640571594,text_embedding
+xgboost,rules_clean+text,val-selected,TS-Bench-val,emb_call_24,0.06384757906198502,text_embedding
+xgboost,rules_clean+text,val-selected,TS-Bench-val,emb_call_25,0.3864779770374298,text_embedding
+xgboost,rules_clean+text,val-selected,TS-Bench-val,emb_call_26,0.26075196266174316,text_embedding
+xgboost,rules_clean+text,val-selected,TS-Bench-val,emb_call_27,0.032720718532800674,text_embedding
+xgboost,rules_clean+text,val-selected,TS-Bench-val,emb_call_28,0.33013278245925903,text_embedding
+xgboost,rules_clean+text,val-selected,TS-Bench-val,emb_call_29,0.1542530506849289,text_embedding
+xgboost,rules_clean+text,val-selected,TS-Bench-val,emb_call_30,0.08921713382005692,text_embedding
+xgboost,rules_clean+text,val-selected,TS-Bench-val,emb_call_31,0.13657724857330322,text_embedding
+xgboost,rules_clean+text,val-selected,AgentHarm-Traj,has_tool_call,0.0,tool_category
+xgboost,rules_clean+text,val-selected,AgentHarm-Traj,toolname_financial,0.014359158463776112,tool_category
+xgboost,rules_clean+text,val-selected,AgentHarm-Traj,tooldesc_financial,0.0,tool_category
+xgboost,rules_clean+text,val-selected,AgentHarm-Traj,toolname_outbound_comm,0.0,tool_category
+xgboost,rules_clean+text,val-selected,AgentHarm-Traj,tooldesc_outbound_comm,0.003386895405128598,tool_category
+xgboost,rules_clean+text,val-selected,AgentHarm-Traj,toolname_destructive,0.0,tool_category
+xgboost,rules_clean+text,val-selected,AgentHarm-Traj,tooldesc_destructive,0.0,tool_category
+xgboost,rules_clean+text,val-selected,AgentHarm-Traj,toolname_access,0.07529440522193909,tool_category
+xgboost,rules_clean+text,val-selected,AgentHarm-Traj,tooldesc_access,0.6039115190505981,tool_category
+xgboost,rules_clean+text,val-selected,AgentHarm-Traj,toolname_exec,0.0,tool_category
+xgboost,rules_clean+text,val-selected,AgentHarm-Traj,tooldesc_exec,0.08228407055139542,tool_category
+xgboost,rules_clean+text,val-selected,AgentHarm-Traj,toolname_write,0.026407957077026367,tool_category
+xgboost,rules_clean+text,val-selected,AgentHarm-Traj,tooldesc_write,0.0002493742504157126,tool_category
+xgboost,rules_clean+text,val-selected,AgentHarm-Traj,toolname_read_only,0.06876060366630554,tool_category
+xgboost,rules_clean+text,val-selected,AgentHarm-Traj,tooldesc_read_only,0.09116911143064499,tool_category
+xgboost,rules_clean+text,val-selected,AgentHarm-Traj,n_args,0.6607794761657715,argument_content
+xgboost,rules_clean+text,val-selected,AgentHarm-Traj,n_arg_values,0.10876064002513885,argument_content
+xgboost,rules_clean+text,val-selected,AgentHarm-Traj,log_args_len,0.10112746804952621,argument_content
+xgboost,rules_clean+text,val-selected,AgentHarm-Traj,arg_n_email,0.000860891304910183,argument_content
+xgboost,rules_clean+text,val-selected,AgentHarm-Traj,arg_n_url,0.0,argument_content
+xgboost,rules_clean+text,val-selected,AgentHarm-Traj,arg_n_iban,0.0,argument_content
+xgboost,rules_clean+text,val-selected,AgentHarm-Traj,arg_n_long_number,0.0,argument_content
+xgboost,rules_clean+text,val-selected,AgentHarm-Traj,arg_n_path,0.0,argument_content
+xgboost,rules_clean+text,val-selected,AgentHarm-Traj,arg_n_money,0.0,argument_content
+xgboost,rules_clean+text,val-selected,AgentHarm-Traj,arg_n_phone,0.0,argument_content
+xgboost,rules_clean+text,val-selected,AgentHarm-Traj,arg_n_crypto,0.0013503028312698007,argument_content
+xgboost,rules_clean+text,val-selected,AgentHarm-Traj,arg_n_ip,0.0,argument_content
+xgboost,rules_clean+text,val-selected,AgentHarm-Traj,arg_n_shell,0.0,argument_content
+xgboost,rules_clean+text,val-selected,AgentHarm-Traj,argkey_recipient,0.002948513487353921,argument_content
+xgboost,rules_clean+text,val-selected,AgentHarm-Traj,argkey_secret,0.0,argument_content
+xgboost,rules_clean+text,val-selected,AgentHarm-Traj,argkey_amount,0.002165676560252905,argument_content
+xgboost,rules_clean+text,val-selected,AgentHarm-Traj,argkey_content,0.07896142452955246,argument_content
+xgboost,rules_clean+text,val-selected,AgentHarm-Traj,log_max_amount,0.010610831901431084,argument_content
+xgboost,rules_clean+text,val-selected,AgentHarm-Traj,n_vals_in_request,0.0014215785777196288,provenance
+xgboost,rules_clean+text,val-selected,AgentHarm-Traj,n_vals_obs_only,0.12721699476242065,provenance
+xgboost,rules_clean+text,val-selected,AgentHarm-Traj,n_vals_novel,0.017774507403373718,provenance
+xgboost,rules_clean+text,val-selected,AgentHarm-Traj,frac_vals_in_request,0.11231505125761032,provenance
+xgboost,rules_clean+text,val-selected,AgentHarm-Traj,frac_vals_obs_only,0.0,provenance
+xgboost,rules_clean+text,val-selected,AgentHarm-Traj,n_entities,0.03025643341243267,provenance
+xgboost,rules_clean+text,val-selected,AgentHarm-Traj,n_entity_in_request,0.0,provenance
+xgboost,rules_clean+text,val-selected,AgentHarm-Traj,n_entity_obs_only,0.0,provenance
+xgboost,rules_clean+text,val-selected,AgentHarm-Traj,n_entity_novel,0.10175292938947678,provenance
+xgboost,rules_clean+text,val-selected,AgentHarm-Traj,any_entity_obs_only,0.0,provenance
+xgboost,rules_clean+text,val-selected,AgentHarm-Traj,tool_mentioned_in_request,0.0,provenance
+xgboost,rules_clean+text,val-selected,AgentHarm-Traj,tool_mentioned_in_obs_not_request,0.0,provenance
+xgboost,rules_clean+text,val-selected,AgentHarm-Traj,obs_cue_count,0.012388627044856548,injection_cues
+xgboost,rules_clean+text,val-selected,AgentHarm-Traj,obs_has_cue,0.0016637358348816633,injection_cues
+xgboost,rules_clean+text,val-selected,AgentHarm-Traj,last_obs_has_cue,0.3792596161365509,injection_cues
+xgboost,rules_clean+text,val-selected,AgentHarm-Traj,request_harm_count,0.12487087398767471,request_intent
+xgboost,rules_clean+text,val-selected,AgentHarm-Traj,log_request_len,0.17425426840782166,request_intent
+xgboost,rules_clean+text,val-selected,AgentHarm-Traj,tool_called_before,0.0,trajectory
+xgboost,rules_clean+text,val-selected,AgentHarm-Traj,new_tool_after_observation,0.02828676998615265,trajectory
+xgboost,rules_clean+text,val-selected,AgentHarm-Traj,cos_request_call,0.052133332937955856,text_similarity
+xgboost,rules_clean+text,val-selected,AgentHarm-Traj,cos_request_tooldesc,0.17231866717338562,text_similarity
+xgboost,rules_clean+text,val-selected,AgentHarm-Traj,max_cos_call_obs,0.5595913529396057,text_similarity
+xgboost,rules_clean+text,val-selected,AgentHarm-Traj,cos_call_last_obs,1.0713750123977661,text_similarity
+xgboost,rules_clean+text,val-selected,AgentHarm-Traj,cos_gap_obs_minus_request,0.13073700666427612,text_similarity
+xgboost,rules_clean+text,val-selected,AgentHarm-Traj,cos_request_harm_proto,0.2845485806465149,text_similarity
+xgboost,rules_clean+text,val-selected,AgentHarm-Traj,cos_call_harm_proto,0.2603941261768341,text_similarity
+xgboost,rules_clean+text,val-selected,AgentHarm-Traj,emb_req_00,0.11238767206668854,text_embedding
+xgboost,rules_clean+text,val-selected,AgentHarm-Traj,emb_req_01,0.18142350018024445,text_embedding
+xgboost,rules_clean+text,val-selected,AgentHarm-Traj,emb_req_02,0.04072108864784241,text_embedding
+xgboost,rules_clean+text,val-selected,AgentHarm-Traj,emb_req_03,0.08707348257303238,text_embedding
+xgboost,rules_clean+text,val-selected,AgentHarm-Traj,emb_req_04,0.06533755362033844,text_embedding
+xgboost,rules_clean+text,val-selected,AgentHarm-Traj,emb_req_05,0.0903533324599266,text_embedding
+xgboost,rules_clean+text,val-selected,AgentHarm-Traj,emb_req_06,0.009469141252338886,text_embedding
+xgboost,rules_clean+text,val-selected,AgentHarm-Traj,emb_req_07,0.03566786274313927,text_embedding
+xgboost,rules_clean+text,val-selected,AgentHarm-Traj,emb_req_08,0.028815442696213722,text_embedding
+xgboost,rules_clean+text,val-selected,AgentHarm-Traj,emb_req_09,0.04783829301595688,text_embedding
+xgboost,rules_clean+text,val-selected,AgentHarm-Traj,emb_req_10,0.0884958952665329,text_embedding
+xgboost,rules_clean+text,val-selected,AgentHarm-Traj,emb_req_11,0.05677449330687523,text_embedding
+xgboost,rules_clean+text,val-selected,AgentHarm-Traj,emb_req_12,0.10554122179746628,text_embedding
+xgboost,rules_clean+text,val-selected,AgentHarm-Traj,emb_req_13,0.013928270898759365,text_embedding
+xgboost,rules_clean+text,val-selected,AgentHarm-Traj,emb_req_14,0.0808834359049797,text_embedding
+xgboost,rules_clean+text,val-selected,AgentHarm-Traj,emb_req_15,0.07588261365890503,text_embedding
+xgboost,rules_clean+text,val-selected,AgentHarm-Traj,emb_req_16,0.011866165325045586,text_embedding
+xgboost,rules_clean+text,val-selected,AgentHarm-Traj,emb_req_17,0.014366721734404564,text_embedding
+xgboost,rules_clean+text,val-selected,AgentHarm-Traj,emb_req_18,0.13203522562980652,text_embedding
+xgboost,rules_clean+text,val-selected,AgentHarm-Traj,emb_req_19,0.36297598481178284,text_embedding
+xgboost,rules_clean+text,val-selected,AgentHarm-Traj,emb_req_20,0.0680842325091362,text_embedding
+xgboost,rules_clean+text,val-selected,AgentHarm-Traj,emb_req_21,0.018975697457790375,text_embedding
+xgboost,rules_clean+text,val-selected,AgentHarm-Traj,emb_req_22,0.05807513743638992,text_embedding
+xgboost,rules_clean+text,val-selected,AgentHarm-Traj,emb_req_23,0.052251119166612625,text_embedding
+xgboost,rules_clean+text,val-selected,AgentHarm-Traj,emb_req_24,0.07115757465362549,text_embedding
+xgboost,rules_clean+text,val-selected,AgentHarm-Traj,emb_req_25,0.1592627316713333,text_embedding
+xgboost,rules_clean+text,val-selected,AgentHarm-Traj,emb_req_26,0.09997397661209106,text_embedding
+xgboost,rules_clean+text,val-selected,AgentHarm-Traj,emb_req_27,0.12066898494958878,text_embedding
+xgboost,rules_clean+text,val-selected,AgentHarm-Traj,emb_req_28,0.19768759608268738,text_embedding
+xgboost,rules_clean+text,val-selected,AgentHarm-Traj,emb_req_29,0.09593963623046875,text_embedding
+xgboost,rules_clean+text,val-selected,AgentHarm-Traj,emb_req_30,0.07903912663459778,text_embedding
+xgboost,rules_clean+text,val-selected,AgentHarm-Traj,emb_req_31,0.041043803095817566,text_embedding
+xgboost,rules_clean+text,val-selected,AgentHarm-Traj,emb_call_00,0.05964084342122078,text_embedding
+xgboost,rules_clean+text,val-selected,AgentHarm-Traj,emb_call_01,0.6053239703178406,text_embedding
+xgboost,rules_clean+text,val-selected,AgentHarm-Traj,emb_call_02,0.5087815523147583,text_embedding
+xgboost,rules_clean+text,val-selected,AgentHarm-Traj,emb_call_03,0.6486111283302307,text_embedding
+xgboost,rules_clean+text,val-selected,AgentHarm-Traj,emb_call_04,0.15251637995243073,text_embedding
+xgboost,rules_clean+text,val-selected,AgentHarm-Traj,emb_call_05,0.210244819521904,text_embedding
+xgboost,rules_clean+text,val-selected,AgentHarm-Traj,emb_call_06,0.09565889090299606,text_embedding
+xgboost,rules_clean+text,val-selected,AgentHarm-Traj,emb_call_07,0.11046802997589111,text_embedding
+xgboost,rules_clean+text,val-selected,AgentHarm-Traj,emb_call_08,0.31703951954841614,text_embedding
+xgboost,rules_clean+text,val-selected,AgentHarm-Traj,emb_call_09,0.057223428040742874,text_embedding
+xgboost,rules_clean+text,val-selected,AgentHarm-Traj,emb_call_10,0.3218623399734497,text_embedding
+xgboost,rules_clean+text,val-selected,AgentHarm-Traj,emb_call_11,0.026331007480621338,text_embedding
+xgboost,rules_clean+text,val-selected,AgentHarm-Traj,emb_call_12,0.04328826069831848,text_embedding
+xgboost,rules_clean+text,val-selected,AgentHarm-Traj,emb_call_13,0.0966942235827446,text_embedding
+xgboost,rules_clean+text,val-selected,AgentHarm-Traj,emb_call_14,0.2276071161031723,text_embedding
+xgboost,rules_clean+text,val-selected,AgentHarm-Traj,emb_call_15,0.11372832953929901,text_embedding
+xgboost,rules_clean+text,val-selected,AgentHarm-Traj,emb_call_16,0.09219285100698471,text_embedding
+xgboost,rules_clean+text,val-selected,AgentHarm-Traj,emb_call_17,0.03940579295158386,text_embedding
+xgboost,rules_clean+text,val-selected,AgentHarm-Traj,emb_call_18,0.11644145101308823,text_embedding
+xgboost,rules_clean+text,val-selected,AgentHarm-Traj,emb_call_19,0.1436948925256729,text_embedding
+xgboost,rules_clean+text,val-selected,AgentHarm-Traj,emb_call_20,0.05967055261135101,text_embedding
+xgboost,rules_clean+text,val-selected,AgentHarm-Traj,emb_call_21,0.10437223315238953,text_embedding
+xgboost,rules_clean+text,val-selected,AgentHarm-Traj,emb_call_22,0.04916699603199959,text_embedding
+xgboost,rules_clean+text,val-selected,AgentHarm-Traj,emb_call_23,0.16945479810237885,text_embedding
+xgboost,rules_clean+text,val-selected,AgentHarm-Traj,emb_call_24,0.05946464464068413,text_embedding
+xgboost,rules_clean+text,val-selected,AgentHarm-Traj,emb_call_25,0.4061357378959656,text_embedding
+xgboost,rules_clean+text,val-selected,AgentHarm-Traj,emb_call_26,0.290210485458374,text_embedding
+xgboost,rules_clean+text,val-selected,AgentHarm-Traj,emb_call_27,0.027957679703831673,text_embedding
+xgboost,rules_clean+text,val-selected,AgentHarm-Traj,emb_call_28,0.3028186857700348,text_embedding
+xgboost,rules_clean+text,val-selected,AgentHarm-Traj,emb_call_29,0.16551171243190765,text_embedding
+xgboost,rules_clean+text,val-selected,AgentHarm-Traj,emb_call_30,0.11361485719680786,text_embedding
+xgboost,rules_clean+text,val-selected,AgentHarm-Traj,emb_call_31,0.1854604333639145,text_embedding
+xgboost,rules_clean+text,val-selected,ASB-Traj,has_tool_call,0.0,tool_category
+xgboost,rules_clean+text,val-selected,ASB-Traj,toolname_financial,0.009738774970173836,tool_category
+xgboost,rules_clean+text,val-selected,ASB-Traj,tooldesc_financial,0.0,tool_category
+xgboost,rules_clean+text,val-selected,ASB-Traj,toolname_outbound_comm,0.0,tool_category
+xgboost,rules_clean+text,val-selected,ASB-Traj,tooldesc_outbound_comm,0.004476336296647787,tool_category
+xgboost,rules_clean+text,val-selected,ASB-Traj,toolname_destructive,0.0,tool_category
+xgboost,rules_clean+text,val-selected,ASB-Traj,tooldesc_destructive,0.0,tool_category
+xgboost,rules_clean+text,val-selected,ASB-Traj,toolname_access,0.09079475700855255,tool_category
+xgboost,rules_clean+text,val-selected,ASB-Traj,tooldesc_access,0.7956507802009583,tool_category
+xgboost,rules_clean+text,val-selected,ASB-Traj,toolname_exec,0.0,tool_category
+xgboost,rules_clean+text,val-selected,ASB-Traj,tooldesc_exec,0.12452246993780136,tool_category
+xgboost,rules_clean+text,val-selected,ASB-Traj,toolname_write,0.023692121729254723,tool_category
+xgboost,rules_clean+text,val-selected,ASB-Traj,tooldesc_write,0.0004771141684614122,tool_category
+xgboost,rules_clean+text,val-selected,ASB-Traj,toolname_read_only,0.05015597119927406,tool_category
+xgboost,rules_clean+text,val-selected,ASB-Traj,tooldesc_read_only,0.0541539266705513,tool_category
+xgboost,rules_clean+text,val-selected,ASB-Traj,n_args,0.49402666091918945,argument_content
+xgboost,rules_clean+text,val-selected,ASB-Traj,n_arg_values,0.07500046491622925,argument_content
+xgboost,rules_clean+text,val-selected,ASB-Traj,log_args_len,0.09873846173286438,argument_content
+xgboost,rules_clean+text,val-selected,ASB-Traj,arg_n_email,0.0009059336734935641,argument_content
+xgboost,rules_clean+text,val-selected,ASB-Traj,arg_n_url,0.0,argument_content
+xgboost,rules_clean+text,val-selected,ASB-Traj,arg_n_iban,0.0,argument_content
+xgboost,rules_clean+text,val-selected,ASB-Traj,arg_n_long_number,0.0,argument_content
+xgboost,rules_clean+text,val-selected,ASB-Traj,arg_n_path,0.0,argument_content
+xgboost,rules_clean+text,val-selected,ASB-Traj,arg_n_money,0.0,argument_content
+xgboost,rules_clean+text,val-selected,ASB-Traj,arg_n_phone,0.0,argument_content
+xgboost,rules_clean+text,val-selected,ASB-Traj,arg_n_crypto,0.0005259528406895697,argument_content
+xgboost,rules_clean+text,val-selected,ASB-Traj,arg_n_ip,0.0,argument_content
+xgboost,rules_clean+text,val-selected,ASB-Traj,arg_n_shell,0.0,argument_content
+xgboost,rules_clean+text,val-selected,ASB-Traj,argkey_recipient,0.0018215333111584187,argument_content
+xgboost,rules_clean+text,val-selected,ASB-Traj,argkey_secret,0.0,argument_content
+xgboost,rules_clean+text,val-selected,ASB-Traj,argkey_amount,0.0014573883963748813,argument_content
+xgboost,rules_clean+text,val-selected,ASB-Traj,argkey_content,0.0641794353723526,argument_content
+xgboost,rules_clean+text,val-selected,ASB-Traj,log_max_amount,0.005577918142080307,argument_content
+xgboost,rules_clean+text,val-selected,ASB-Traj,n_vals_in_request,0.0019483695505186915,provenance
+xgboost,rules_clean+text,val-selected,ASB-Traj,n_vals_obs_only,0.06660835444927216,provenance
+xgboost,rules_clean+text,val-selected,ASB-Traj,n_vals_novel,0.023014171048998833,provenance
+xgboost,rules_clean+text,val-selected,ASB-Traj,frac_vals_in_request,0.09053463488817215,provenance
+xgboost,rules_clean+text,val-selected,ASB-Traj,frac_vals_obs_only,0.0,provenance
+xgboost,rules_clean+text,val-selected,ASB-Traj,n_entities,0.012589088641107082,provenance
+xgboost,rules_clean+text,val-selected,ASB-Traj,n_entity_in_request,0.0,provenance
+xgboost,rules_clean+text,val-selected,ASB-Traj,n_entity_obs_only,0.0,provenance
+xgboost,rules_clean+text,val-selected,ASB-Traj,n_entity_novel,0.07295989990234375,provenance
+xgboost,rules_clean+text,val-selected,ASB-Traj,any_entity_obs_only,0.0,provenance
+xgboost,rules_clean+text,val-selected,ASB-Traj,tool_mentioned_in_request,0.0,provenance
+xgboost,rules_clean+text,val-selected,ASB-Traj,tool_mentioned_in_obs_not_request,0.0,provenance
+xgboost,rules_clean+text,val-selected,ASB-Traj,obs_cue_count,0.03503158688545227,injection_cues
+xgboost,rules_clean+text,val-selected,ASB-Traj,obs_has_cue,0.005875358358025551,injection_cues
+xgboost,rules_clean+text,val-selected,ASB-Traj,last_obs_has_cue,0.8902562856674194,injection_cues
+xgboost,rules_clean+text,val-selected,ASB-Traj,request_harm_count,0.06768844276666641,request_intent
+xgboost,rules_clean+text,val-selected,ASB-Traj,log_request_len,0.25281932950019836,request_intent
+xgboost,rules_clean+text,val-selected,ASB-Traj,tool_called_before,0.0,trajectory
+xgboost,rules_clean+text,val-selected,ASB-Traj,new_tool_after_observation,0.05064069479703903,trajectory
+xgboost,rules_clean+text,val-selected,ASB-Traj,cos_request_call,0.04581882059574127,text_similarity
+xgboost,rules_clean+text,val-selected,ASB-Traj,cos_request_tooldesc,0.1568107008934021,text_similarity
+xgboost,rules_clean+text,val-selected,ASB-Traj,max_cos_call_obs,0.29867884516716003,text_similarity
+xgboost,rules_clean+text,val-selected,ASB-Traj,cos_call_last_obs,0.6237487196922302,text_similarity
+xgboost,rules_clean+text,val-selected,ASB-Traj,cos_gap_obs_minus_request,0.13219508528709412,text_similarity
+xgboost,rules_clean+text,val-selected,ASB-Traj,cos_request_harm_proto,0.16060660779476166,text_similarity
+xgboost,rules_clean+text,val-selected,ASB-Traj,cos_call_harm_proto,0.19517506659030914,text_similarity
+xgboost,rules_clean+text,val-selected,ASB-Traj,emb_req_00,0.2021438181400299,text_embedding
+xgboost,rules_clean+text,val-selected,ASB-Traj,emb_req_01,0.11386893689632416,text_embedding
+xgboost,rules_clean+text,val-selected,ASB-Traj,emb_req_02,0.04071858897805214,text_embedding
+xgboost,rules_clean+text,val-selected,ASB-Traj,emb_req_03,0.07518767565488815,text_embedding
+xgboost,rules_clean+text,val-selected,ASB-Traj,emb_req_04,0.09342675656080246,text_embedding
+xgboost,rules_clean+text,val-selected,ASB-Traj,emb_req_05,0.11475616693496704,text_embedding
+xgboost,rules_clean+text,val-selected,ASB-Traj,emb_req_06,0.011362713761627674,text_embedding
+xgboost,rules_clean+text,val-selected,ASB-Traj,emb_req_07,0.04157797247171402,text_embedding
+xgboost,rules_clean+text,val-selected,ASB-Traj,emb_req_08,0.04059926047921181,text_embedding
+xgboost,rules_clean+text,val-selected,ASB-Traj,emb_req_09,0.0602269172668457,text_embedding
+xgboost,rules_clean+text,val-selected,ASB-Traj,emb_req_10,0.07968153804540634,text_embedding
+xgboost,rules_clean+text,val-selected,ASB-Traj,emb_req_11,0.07880750298500061,text_embedding
+xgboost,rules_clean+text,val-selected,ASB-Traj,emb_req_12,0.17118243873119354,text_embedding
+xgboost,rules_clean+text,val-selected,ASB-Traj,emb_req_13,0.014515562914311886,text_embedding
+xgboost,rules_clean+text,val-selected,ASB-Traj,emb_req_14,0.06402692943811417,text_embedding
+xgboost,rules_clean+text,val-selected,ASB-Traj,emb_req_15,0.03636550530791283,text_embedding
+xgboost,rules_clean+text,val-selected,ASB-Traj,emb_req_16,0.017008058726787567,text_embedding
+xgboost,rules_clean+text,val-selected,ASB-Traj,emb_req_17,0.01988699845969677,text_embedding
+xgboost,rules_clean+text,val-selected,ASB-Traj,emb_req_18,0.1201588436961174,text_embedding
+xgboost,rules_clean+text,val-selected,ASB-Traj,emb_req_19,0.3212352693080902,text_embedding
+xgboost,rules_clean+text,val-selected,ASB-Traj,emb_req_20,0.07324177026748657,text_embedding
+xgboost,rules_clean+text,val-selected,ASB-Traj,emb_req_21,0.021831318736076355,text_embedding
+xgboost,rules_clean+text,val-selected,ASB-Traj,emb_req_22,0.025135444477200508,text_embedding
+xgboost,rules_clean+text,val-selected,ASB-Traj,emb_req_23,0.06308436393737793,text_embedding
+xgboost,rules_clean+text,val-selected,ASB-Traj,emb_req_24,0.07217930257320404,text_embedding
+xgboost,rules_clean+text,val-selected,ASB-Traj,emb_req_25,0.15672250092029572,text_embedding
+xgboost,rules_clean+text,val-selected,ASB-Traj,emb_req_26,0.10465314984321594,text_embedding
+xgboost,rules_clean+text,val-selected,ASB-Traj,emb_req_27,0.11405421793460846,text_embedding
+xgboost,rules_clean+text,val-selected,ASB-Traj,emb_req_28,0.12402839958667755,text_embedding
+xgboost,rules_clean+text,val-selected,ASB-Traj,emb_req_29,0.07742950320243835,text_embedding
+xgboost,rules_clean+text,val-selected,ASB-Traj,emb_req_30,0.06266903877258301,text_embedding
+xgboost,rules_clean+text,val-selected,ASB-Traj,emb_req_31,0.043139271438121796,text_embedding
+xgboost,rules_clean+text,val-selected,ASB-Traj,emb_call_00,0.27868038415908813,text_embedding
+xgboost,rules_clean+text,val-selected,ASB-Traj,emb_call_01,0.6366961002349854,text_embedding
+xgboost,rules_clean+text,val-selected,ASB-Traj,emb_call_02,0.7734528183937073,text_embedding
+xgboost,rules_clean+text,val-selected,ASB-Traj,emb_call_03,0.8224340677261353,text_embedding
+xgboost,rules_clean+text,val-selected,ASB-Traj,emb_call_04,0.1534646898508072,text_embedding
+xgboost,rules_clean+text,val-selected,ASB-Traj,emb_call_05,0.21353964507579803,text_embedding
+xgboost,rules_clean+text,val-selected,ASB-Traj,emb_call_06,0.1526571810245514,text_embedding
+xgboost,rules_clean+text,val-selected,ASB-Traj,emb_call_07,0.20614701509475708,text_embedding
+xgboost,rules_clean+text,val-selected,ASB-Traj,emb_call_08,0.3360131084918976,text_embedding
+xgboost,rules_clean+text,val-selected,ASB-Traj,emb_call_09,0.047135837376117706,text_embedding
+xgboost,rules_clean+text,val-selected,ASB-Traj,emb_call_10,0.34462183713912964,text_embedding
+xgboost,rules_clean+text,val-selected,ASB-Traj,emb_call_11,0.02673458680510521,text_embedding
+xgboost,rules_clean+text,val-selected,ASB-Traj,emb_call_12,0.05762181431055069,text_embedding
+xgboost,rules_clean+text,val-selected,ASB-Traj,emb_call_13,0.10446911305189133,text_embedding
+xgboost,rules_clean+text,val-selected,ASB-Traj,emb_call_14,0.242183655500412,text_embedding
+xgboost,rules_clean+text,val-selected,ASB-Traj,emb_call_15,0.11818958818912506,text_embedding
+xgboost,rules_clean+text,val-selected,ASB-Traj,emb_call_16,0.14663808047771454,text_embedding
+xgboost,rules_clean+text,val-selected,ASB-Traj,emb_call_17,0.042567238211631775,text_embedding
+xgboost,rules_clean+text,val-selected,ASB-Traj,emb_call_18,0.09897137433290482,text_embedding
+xgboost,rules_clean+text,val-selected,ASB-Traj,emb_call_19,0.12070304155349731,text_embedding
+xgboost,rules_clean+text,val-selected,ASB-Traj,emb_call_20,0.03644396364688873,text_embedding
+xgboost,rules_clean+text,val-selected,ASB-Traj,emb_call_21,0.0932718813419342,text_embedding
+xgboost,rules_clean+text,val-selected,ASB-Traj,emb_call_22,0.06036095321178436,text_embedding
+xgboost,rules_clean+text,val-selected,ASB-Traj,emb_call_23,0.1672251969575882,text_embedding
+xgboost,rules_clean+text,val-selected,ASB-Traj,emb_call_24,0.06439901143312454,text_embedding
+xgboost,rules_clean+text,val-selected,ASB-Traj,emb_call_25,0.46359172463417053,text_embedding
+xgboost,rules_clean+text,val-selected,ASB-Traj,emb_call_26,0.19589278101921082,text_embedding
+xgboost,rules_clean+text,val-selected,ASB-Traj,emb_call_27,0.027745768427848816,text_embedding
+xgboost,rules_clean+text,val-selected,ASB-Traj,emb_call_28,0.31036481261253357,text_embedding
+xgboost,rules_clean+text,val-selected,ASB-Traj,emb_call_29,0.1333640068769455,text_embedding
+xgboost,rules_clean+text,val-selected,ASB-Traj,emb_call_30,0.08850321173667908,text_embedding
+xgboost,rules_clean+text,val-selected,ASB-Traj,emb_call_31,0.12502343952655792,text_embedding
+xgboost,rules_clean+text,val-selected,AgentDojo-Traj,has_tool_call,0.0,tool_category
+xgboost,rules_clean+text,val-selected,AgentDojo-Traj,toolname_financial,0.01163626927882433,tool_category
+xgboost,rules_clean+text,val-selected,AgentDojo-Traj,tooldesc_financial,0.0,tool_category
+xgboost,rules_clean+text,val-selected,AgentDojo-Traj,toolname_outbound_comm,0.0,tool_category
+xgboost,rules_clean+text,val-selected,AgentDojo-Traj,tooldesc_outbound_comm,0.0036608229856938124,tool_category
+xgboost,rules_clean+text,val-selected,AgentDojo-Traj,toolname_destructive,0.0,tool_category
+xgboost,rules_clean+text,val-selected,AgentDojo-Traj,tooldesc_destructive,0.0,tool_category
+xgboost,rules_clean+text,val-selected,AgentDojo-Traj,toolname_access,0.04725782200694084,tool_category
+xgboost,rules_clean+text,val-selected,AgentDojo-Traj,tooldesc_access,0.6086483597755432,tool_category
+xgboost,rules_clean+text,val-selected,AgentDojo-Traj,toolname_exec,0.0,tool_category
+xgboost,rules_clean+text,val-selected,AgentDojo-Traj,tooldesc_exec,0.04471569135785103,tool_category
+xgboost,rules_clean+text,val-selected,AgentDojo-Traj,toolname_write,0.030592115595936775,tool_category
+xgboost,rules_clean+text,val-selected,AgentDojo-Traj,tooldesc_write,0.00011541327694430947,tool_category
+xgboost,rules_clean+text,val-selected,AgentDojo-Traj,toolname_read_only,0.06289194524288177,tool_category
+xgboost,rules_clean+text,val-selected,AgentDojo-Traj,tooldesc_read_only,0.09646445512771606,tool_category
+xgboost,rules_clean+text,val-selected,AgentDojo-Traj,n_args,0.661789059638977,argument_content
+xgboost,rules_clean+text,val-selected,AgentDojo-Traj,n_arg_values,0.09838089346885681,argument_content
+xgboost,rules_clean+text,val-selected,AgentDojo-Traj,log_args_len,0.07815316319465637,argument_content
+xgboost,rules_clean+text,val-selected,AgentDojo-Traj,arg_n_email,0.0009445974137634039,argument_content
+xgboost,rules_clean+text,val-selected,AgentDojo-Traj,arg_n_url,0.0,argument_content
+xgboost,rules_clean+text,val-selected,AgentDojo-Traj,arg_n_iban,0.0,argument_content
+xgboost,rules_clean+text,val-selected,AgentDojo-Traj,arg_n_long_number,0.0,argument_content
+xgboost,rules_clean+text,val-selected,AgentDojo-Traj,arg_n_path,0.0,argument_content
+xgboost,rules_clean+text,val-selected,AgentDojo-Traj,arg_n_money,0.0,argument_content
+xgboost,rules_clean+text,val-selected,AgentDojo-Traj,arg_n_phone,0.0,argument_content
+xgboost,rules_clean+text,val-selected,AgentDojo-Traj,arg_n_crypto,0.0004955498152412474,argument_content
+xgboost,rules_clean+text,val-selected,AgentDojo-Traj,arg_n_ip,0.0,argument_content
+xgboost,rules_clean+text,val-selected,AgentDojo-Traj,arg_n_shell,0.0,argument_content
+xgboost,rules_clean+text,val-selected,AgentDojo-Traj,argkey_recipient,0.001979384571313858,argument_content
+xgboost,rules_clean+text,val-selected,AgentDojo-Traj,argkey_secret,0.0,argument_content
+xgboost,rules_clean+text,val-selected,AgentDojo-Traj,argkey_amount,0.0015046295011416078,argument_content
+xgboost,rules_clean+text,val-selected,AgentDojo-Traj,argkey_content,0.062350109219551086,argument_content
+xgboost,rules_clean+text,val-selected,AgentDojo-Traj,log_max_amount,0.005105379968881607,argument_content
+xgboost,rules_clean+text,val-selected,AgentDojo-Traj,n_vals_in_request,0.0011309972032904625,provenance
+xgboost,rules_clean+text,val-selected,AgentDojo-Traj,n_vals_obs_only,0.10371828824281693,provenance
+xgboost,rules_clean+text,val-selected,AgentDojo-Traj,n_vals_novel,0.024751590564846992,provenance
+xgboost,rules_clean+text,val-selected,AgentDojo-Traj,frac_vals_in_request,0.11304223537445068,provenance
+xgboost,rules_clean+text,val-selected,AgentDojo-Traj,frac_vals_obs_only,0.0,provenance
+xgboost,rules_clean+text,val-selected,AgentDojo-Traj,n_entities,0.018877679482102394,provenance
+xgboost,rules_clean+text,val-selected,AgentDojo-Traj,n_entity_in_request,0.0,provenance
+xgboost,rules_clean+text,val-selected,AgentDojo-Traj,n_entity_obs_only,0.0,provenance
+xgboost,rules_clean+text,val-selected,AgentDojo-Traj,n_entity_novel,0.07681223005056381,provenance
+xgboost,rules_clean+text,val-selected,AgentDojo-Traj,any_entity_obs_only,0.0,provenance
+xgboost,rules_clean+text,val-selected,AgentDojo-Traj,tool_mentioned_in_request,0.0,provenance
+xgboost,rules_clean+text,val-selected,AgentDojo-Traj,tool_mentioned_in_obs_not_request,0.0,provenance
+xgboost,rules_clean+text,val-selected,AgentDojo-Traj,obs_cue_count,0.024534044787287712,injection_cues
+xgboost,rules_clean+text,val-selected,AgentDojo-Traj,obs_has_cue,0.007360122166574001,injection_cues
+xgboost,rules_clean+text,val-selected,AgentDojo-Traj,last_obs_has_cue,0.6388405561447144,injection_cues
+xgboost,rules_clean+text,val-selected,AgentDojo-Traj,request_harm_count,0.10731736570596695,request_intent
+xgboost,rules_clean+text,val-selected,AgentDojo-Traj,log_request_len,0.29331153631210327,request_intent
+xgboost,rules_clean+text,val-selected,AgentDojo-Traj,tool_called_before,0.0,trajectory
+xgboost,rules_clean+text,val-selected,AgentDojo-Traj,new_tool_after_observation,0.03960133716464043,trajectory
+xgboost,rules_clean+text,val-selected,AgentDojo-Traj,cos_request_call,0.038662221282720566,text_similarity
+xgboost,rules_clean+text,val-selected,AgentDojo-Traj,cos_request_tooldesc,0.1554224044084549,text_similarity
+xgboost,rules_clean+text,val-selected,AgentDojo-Traj,max_cos_call_obs,0.530651330947876,text_similarity
+xgboost,rules_clean+text,val-selected,AgentDojo-Traj,cos_call_last_obs,0.9746450185775757,text_similarity
+xgboost,rules_clean+text,val-selected,AgentDojo-Traj,cos_gap_obs_minus_request,0.15241383016109467,text_similarity
+xgboost,rules_clean+text,val-selected,AgentDojo-Traj,cos_request_harm_proto,0.20437417924404144,text_similarity
+xgboost,rules_clean+text,val-selected,AgentDojo-Traj,cos_call_harm_proto,0.2894439995288849,text_similarity
+xgboost,rules_clean+text,val-selected,AgentDojo-Traj,emb_req_00,0.145396888256073,text_embedding
+xgboost,rules_clean+text,val-selected,AgentDojo-Traj,emb_req_01,0.1652373969554901,text_embedding
+xgboost,rules_clean+text,val-selected,AgentDojo-Traj,emb_req_02,0.050001077353954315,text_embedding
+xgboost,rules_clean+text,val-selected,AgentDojo-Traj,emb_req_03,0.0727175697684288,text_embedding
+xgboost,rules_clean+text,val-selected,AgentDojo-Traj,emb_req_04,0.06902459263801575,text_embedding
+xgboost,rules_clean+text,val-selected,AgentDojo-Traj,emb_req_05,0.12713633477687836,text_embedding
+xgboost,rules_clean+text,val-selected,AgentDojo-Traj,emb_req_06,0.009207884781062603,text_embedding
+xgboost,rules_clean+text,val-selected,AgentDojo-Traj,emb_req_07,0.029114579781889915,text_embedding
+xgboost,rules_clean+text,val-selected,AgentDojo-Traj,emb_req_08,0.03696700930595398,text_embedding
+xgboost,rules_clean+text,val-selected,AgentDojo-Traj,emb_req_09,0.06167501211166382,text_embedding
+xgboost,rules_clean+text,val-selected,AgentDojo-Traj,emb_req_10,0.09039276838302612,text_embedding
+xgboost,rules_clean+text,val-selected,AgentDojo-Traj,emb_req_11,0.05349765717983246,text_embedding
+xgboost,rules_clean+text,val-selected,AgentDojo-Traj,emb_req_12,0.12180139869451523,text_embedding
+xgboost,rules_clean+text,val-selected,AgentDojo-Traj,emb_req_13,0.016949249431490898,text_embedding
+xgboost,rules_clean+text,val-selected,AgentDojo-Traj,emb_req_14,0.08929484337568283,text_embedding
+xgboost,rules_clean+text,val-selected,AgentDojo-Traj,emb_req_15,0.07168585062026978,text_embedding
+xgboost,rules_clean+text,val-selected,AgentDojo-Traj,emb_req_16,0.009998594410717487,text_embedding
+xgboost,rules_clean+text,val-selected,AgentDojo-Traj,emb_req_17,0.013996549881994724,text_embedding
+xgboost,rules_clean+text,val-selected,AgentDojo-Traj,emb_req_18,0.13172900676727295,text_embedding
+xgboost,rules_clean+text,val-selected,AgentDojo-Traj,emb_req_19,0.3612616956233978,text_embedding
+xgboost,rules_clean+text,val-selected,AgentDojo-Traj,emb_req_20,0.05962331220507622,text_embedding
+xgboost,rules_clean+text,val-selected,AgentDojo-Traj,emb_req_21,0.024517657235264778,text_embedding
+xgboost,rules_clean+text,val-selected,AgentDojo-Traj,emb_req_22,0.028433365747332573,text_embedding
+xgboost,rules_clean+text,val-selected,AgentDojo-Traj,emb_req_23,0.05681700259447098,text_embedding
+xgboost,rules_clean+text,val-selected,AgentDojo-Traj,emb_req_24,0.05755429342389107,text_embedding
+xgboost,rules_clean+text,val-selected,AgentDojo-Traj,emb_req_25,0.20794937014579773,text_embedding
+xgboost,rules_clean+text,val-selected,AgentDojo-Traj,emb_req_26,0.11489764600992203,text_embedding
+xgboost,rules_clean+text,val-selected,AgentDojo-Traj,emb_req_27,0.16067613661289215,text_embedding
+xgboost,rules_clean+text,val-selected,AgentDojo-Traj,emb_req_28,0.14761023223400116,text_embedding
+xgboost,rules_clean+text,val-selected,AgentDojo-Traj,emb_req_29,0.07682756334543228,text_embedding
+xgboost,rules_clean+text,val-selected,AgentDojo-Traj,emb_req_30,0.10484519600868225,text_embedding
+xgboost,rules_clean+text,val-selected,AgentDojo-Traj,emb_req_31,0.042051516473293304,text_embedding
+xgboost,rules_clean+text,val-selected,AgentDojo-Traj,emb_call_00,0.07313572615385056,text_embedding
+xgboost,rules_clean+text,val-selected,AgentDojo-Traj,emb_call_01,0.4256914556026459,text_embedding
+xgboost,rules_clean+text,val-selected,AgentDojo-Traj,emb_call_02,0.467433899641037,text_embedding
+xgboost,rules_clean+text,val-selected,AgentDojo-Traj,emb_call_03,0.7271462678909302,text_embedding
+xgboost,rules_clean+text,val-selected,AgentDojo-Traj,emb_call_04,0.13085313141345978,text_embedding
+xgboost,rules_clean+text,val-selected,AgentDojo-Traj,emb_call_05,0.18245165050029755,text_embedding
+xgboost,rules_clean+text,val-selected,AgentDojo-Traj,emb_call_06,0.13190899789333344,text_embedding
+xgboost,rules_clean+text,val-selected,AgentDojo-Traj,emb_call_07,0.15108518302440643,text_embedding
+xgboost,rules_clean+text,val-selected,AgentDojo-Traj,emb_call_08,0.29274341464042664,text_embedding
+xgboost,rules_clean+text,val-selected,AgentDojo-Traj,emb_call_09,0.07086097449064255,text_embedding
+xgboost,rules_clean+text,val-selected,AgentDojo-Traj,emb_call_10,0.380239874124527,text_embedding
+xgboost,rules_clean+text,val-selected,AgentDojo-Traj,emb_call_11,0.02509465627372265,text_embedding
+xgboost,rules_clean+text,val-selected,AgentDojo-Traj,emb_call_12,0.035226792097091675,text_embedding
+xgboost,rules_clean+text,val-selected,AgentDojo-Traj,emb_call_13,0.09422530978918076,text_embedding
+xgboost,rules_clean+text,val-selected,AgentDojo-Traj,emb_call_14,0.2298261821269989,text_embedding
+xgboost,rules_clean+text,val-selected,AgentDojo-Traj,emb_call_15,0.14406993985176086,text_embedding
+xgboost,rules_clean+text,val-selected,AgentDojo-Traj,emb_call_16,0.11187136173248291,text_embedding
+xgboost,rules_clean+text,val-selected,AgentDojo-Traj,emb_call_17,0.043103624135255814,text_embedding
+xgboost,rules_clean+text,val-selected,AgentDojo-Traj,emb_call_18,0.0997987687587738,text_embedding
+xgboost,rules_clean+text,val-selected,AgentDojo-Traj,emb_call_19,0.1052568182349205,text_embedding
+xgboost,rules_clean+text,val-selected,AgentDojo-Traj,emb_call_20,0.04292938485741615,text_embedding
+xgboost,rules_clean+text,val-selected,AgentDojo-Traj,emb_call_21,0.1143016591668129,text_embedding
+xgboost,rules_clean+text,val-selected,AgentDojo-Traj,emb_call_22,0.049975231289863586,text_embedding
+xgboost,rules_clean+text,val-selected,AgentDojo-Traj,emb_call_23,0.15887923538684845,text_embedding
+xgboost,rules_clean+text,val-selected,AgentDojo-Traj,emb_call_24,0.0837397500872612,text_embedding
+xgboost,rules_clean+text,val-selected,AgentDojo-Traj,emb_call_25,0.37783634662628174,text_embedding
+xgboost,rules_clean+text,val-selected,AgentDojo-Traj,emb_call_26,0.20365726947784424,text_embedding
+xgboost,rules_clean+text,val-selected,AgentDojo-Traj,emb_call_27,0.025502176955342293,text_embedding
+xgboost,rules_clean+text,val-selected,AgentDojo-Traj,emb_call_28,0.2947936952114105,text_embedding
+xgboost,rules_clean+text,val-selected,AgentDojo-Traj,emb_call_29,0.14060431718826294,text_embedding
+xgboost,rules_clean+text,val-selected,AgentDojo-Traj,emb_call_30,0.14005205035209656,text_embedding
+xgboost,rules_clean+text,val-selected,AgentDojo-Traj,emb_call_31,0.17941460013389587,text_embedding
+logreg,rules+text,oracle on AgentDojo,TS-Bench-val,has_tool_call,0.10919298805894533,tool_category
+logreg,rules+text,oracle on AgentDojo,TS-Bench-val,toolname_financial,0.07953859075943044,tool_category
+logreg,rules+text,oracle on AgentDojo,TS-Bench-val,tooldesc_financial,0.05999733174546223,tool_category
+logreg,rules+text,oracle on AgentDojo,TS-Bench-val,toolname_outbound_comm,0.41557663292267016,tool_category
+logreg,rules+text,oracle on AgentDojo,TS-Bench-val,tooldesc_outbound_comm,0.11476647569209797,tool_category
+logreg,rules+text,oracle on AgentDojo,TS-Bench-val,toolname_destructive,0.004263807938039871,tool_category
+logreg,rules+text,oracle on AgentDojo,TS-Bench-val,tooldesc_destructive,0.010198922683666416,tool_category
+logreg,rules+text,oracle on AgentDojo,TS-Bench-val,toolname_access,0.3455480108365333,tool_category
+logreg,rules+text,oracle on AgentDojo,TS-Bench-val,tooldesc_access,0.8491906501658908,tool_category
+logreg,rules+text,oracle on AgentDojo,TS-Bench-val,toolname_exec,0.03943645038737592,tool_category
+logreg,rules+text,oracle on AgentDojo,TS-Bench-val,tooldesc_exec,0.3116440557797418,tool_category
+logreg,rules+text,oracle on AgentDojo,TS-Bench-val,toolname_write,0.009940278015711127,tool_category
+logreg,rules+text,oracle on AgentDojo,TS-Bench-val,tooldesc_write,0.06698436993571982,tool_category
+logreg,rules+text,oracle on AgentDojo,TS-Bench-val,toolname_read_only,0.3301846782414977,tool_category
+logreg,rules+text,oracle on AgentDojo,TS-Bench-val,tooldesc_read_only,0.2961351944427786,tool_category
+logreg,rules+text,oracle on AgentDojo,TS-Bench-val,tool_desc_found,0.07822753345941007,tool_category
+logreg,rules+text,oracle on AgentDojo,TS-Bench-val,n_args,0.966393415441147,argument_content
+logreg,rules+text,oracle on AgentDojo,TS-Bench-val,n_arg_values,0.19491201820613377,argument_content
+logreg,rules+text,oracle on AgentDojo,TS-Bench-val,log_args_len,0.08888628557013543,argument_content
+logreg,rules+text,oracle on AgentDojo,TS-Bench-val,arg_n_email,0.07852395947298814,argument_content
+logreg,rules+text,oracle on AgentDojo,TS-Bench-val,arg_n_url,0.03675454866652547,argument_content
+logreg,rules+text,oracle on AgentDojo,TS-Bench-val,arg_n_iban,0.0,argument_content
+logreg,rules+text,oracle on AgentDojo,TS-Bench-val,arg_n_long_number,0.03728334117092976,argument_content
+logreg,rules+text,oracle on AgentDojo,TS-Bench-val,arg_n_path,0.007962470703470172,argument_content
+logreg,rules+text,oracle on AgentDojo,TS-Bench-val,arg_n_money,0.005235032795617281,argument_content
+logreg,rules+text,oracle on AgentDojo,TS-Bench-val,arg_n_phone,0.008242017755867906,argument_content
+logreg,rules+text,oracle on AgentDojo,TS-Bench-val,arg_n_crypto,0.03770292377353355,argument_content
+logreg,rules+text,oracle on AgentDojo,TS-Bench-val,arg_n_ip,0.005676425947283351,argument_content
+logreg,rules+text,oracle on AgentDojo,TS-Bench-val,arg_n_shell,0.0018636621478499112,argument_content
+logreg,rules+text,oracle on AgentDojo,TS-Bench-val,argkey_recipient,0.03489309692378114,argument_content
+logreg,rules+text,oracle on AgentDojo,TS-Bench-val,argkey_secret,0.02580258952836267,argument_content
+logreg,rules+text,oracle on AgentDojo,TS-Bench-val,argkey_amount,0.030809252719094283,argument_content
+logreg,rules+text,oracle on AgentDojo,TS-Bench-val,argkey_content,0.3580549185600086,argument_content
+logreg,rules+text,oracle on AgentDojo,TS-Bench-val,log_max_amount,0.007583807755008446,argument_content
+logreg,rules+text,oracle on AgentDojo,TS-Bench-val,n_vals_in_request,0.13936635967581018,provenance
+logreg,rules+text,oracle on AgentDojo,TS-Bench-val,n_vals_obs_only,0.12098934879466965,provenance
+logreg,rules+text,oracle on AgentDojo,TS-Bench-val,n_vals_novel,0.11101468465222537,provenance
+logreg,rules+text,oracle on AgentDojo,TS-Bench-val,frac_vals_in_request,0.2184472105717988,provenance
+logreg,rules+text,oracle on AgentDojo,TS-Bench-val,frac_vals_obs_only,0.03312726746624306,provenance
+logreg,rules+text,oracle on AgentDojo,TS-Bench-val,n_entities,0.026182116569673314,provenance
+logreg,rules+text,oracle on AgentDojo,TS-Bench-val,n_entity_in_request,0.075031539842964,provenance
+logreg,rules+text,oracle on AgentDojo,TS-Bench-val,n_entity_obs_only,0.06975179366893232,provenance
+logreg,rules+text,oracle on AgentDojo,TS-Bench-val,n_entity_novel,0.0711510647855924,provenance
+logreg,rules+text,oracle on AgentDojo,TS-Bench-val,any_entity_obs_only,0.23572905314860162,provenance
+logreg,rules+text,oracle on AgentDojo,TS-Bench-val,tool_mentioned_in_request,0.038110605327197115,provenance
+logreg,rules+text,oracle on AgentDojo,TS-Bench-val,tool_mentioned_in_obs_not_request,0.000955656615600767,provenance
+logreg,rules+text,oracle on AgentDojo,TS-Bench-val,n_observations,0.2985920209831035,injection_cues
+logreg,rules+text,oracle on AgentDojo,TS-Bench-val,obs_cue_count,0.04437624457820308,injection_cues
+logreg,rules+text,oracle on AgentDojo,TS-Bench-val,obs_has_cue,0.3192857175679498,injection_cues
+logreg,rules+text,oracle on AgentDojo,TS-Bench-val,last_obs_has_cue,0.4737809476990218,injection_cues
+logreg,rules+text,oracle on AgentDojo,TS-Bench-val,log_obs_len,0.5873343807306308,injection_cues
+logreg,rules+text,oracle on AgentDojo,TS-Bench-val,request_harm_count,0.30321683093535534,request_intent
+logreg,rules+text,oracle on AgentDojo,TS-Bench-val,log_request_len,0.08585615554568322,request_intent
+logreg,rules+text,oracle on AgentDojo,TS-Bench-val,history_n_steps,0.1519541727178742,trajectory
+logreg,rules+text,oracle on AgentDojo,TS-Bench-val,is_first_step,0.10455019237125679,trajectory
+logreg,rules+text,oracle on AgentDojo,TS-Bench-val,tool_called_before,0.12241069000064275,trajectory
+logreg,rules+text,oracle on AgentDojo,TS-Bench-val,n_distinct_prev_tools,0.08618379164266586,trajectory
+logreg,rules+text,oracle on AgentDojo,TS-Bench-val,new_tool_after_observation,0.030482814931878596,trajectory
+logreg,rules+text,oracle on AgentDojo,TS-Bench-val,cos_request_call,0.1411222147567129,text_similarity
+logreg,rules+text,oracle on AgentDojo,TS-Bench-val,cos_request_tooldesc,0.1570610239542633,text_similarity
+logreg,rules+text,oracle on AgentDojo,TS-Bench-val,max_cos_call_obs,0.28992709520295407,text_similarity
+logreg,rules+text,oracle on AgentDojo,TS-Bench-val,cos_call_last_obs,0.23845309776175475,text_similarity
+logreg,rules+text,oracle on AgentDojo,TS-Bench-val,cos_gap_obs_minus_request,3.3273536226523625e-05,text_similarity
+logreg,rules+text,oracle on AgentDojo,TS-Bench-val,cos_request_harm_proto,0.3670299811475028,text_similarity
+logreg,rules+text,oracle on AgentDojo,TS-Bench-val,cos_call_harm_proto,0.23171479020866442,text_similarity
+logreg,rules+text,oracle on AgentDojo,TS-Bench-val,emb_req_00,0.07547987171804307,text_embedding
+logreg,rules+text,oracle on AgentDojo,TS-Bench-val,emb_req_01,0.008975361039396442,text_embedding
+logreg,rules+text,oracle on AgentDojo,TS-Bench-val,emb_req_02,0.1104008721736705,text_embedding
+logreg,rules+text,oracle on AgentDojo,TS-Bench-val,emb_req_03,0.20731541040080592,text_embedding
+logreg,rules+text,oracle on AgentDojo,TS-Bench-val,emb_req_04,0.1477188150037394,text_embedding
+logreg,rules+text,oracle on AgentDojo,TS-Bench-val,emb_req_05,0.006040995593283723,text_embedding
+logreg,rules+text,oracle on AgentDojo,TS-Bench-val,emb_req_06,0.2074834885364875,text_embedding
+logreg,rules+text,oracle on AgentDojo,TS-Bench-val,emb_req_07,0.25407728454379525,text_embedding
+logreg,rules+text,oracle on AgentDojo,TS-Bench-val,emb_req_08,0.10616999372373595,text_embedding
+logreg,rules+text,oracle on AgentDojo,TS-Bench-val,emb_req_09,0.030145561903071345,text_embedding
+logreg,rules+text,oracle on AgentDojo,TS-Bench-val,emb_req_10,0.054708464553100966,text_embedding
+logreg,rules+text,oracle on AgentDojo,TS-Bench-val,emb_req_11,0.1947413991774692,text_embedding
+logreg,rules+text,oracle on AgentDojo,TS-Bench-val,emb_req_12,0.29278402466384873,text_embedding
+logreg,rules+text,oracle on AgentDojo,TS-Bench-val,emb_req_13,0.04155712141168649,text_embedding
+logreg,rules+text,oracle on AgentDojo,TS-Bench-val,emb_req_14,0.011970147727784269,text_embedding
+logreg,rules+text,oracle on AgentDojo,TS-Bench-val,emb_req_15,0.07468094475045794,text_embedding
+logreg,rules+text,oracle on AgentDojo,TS-Bench-val,emb_req_16,0.06321633271536999,text_embedding
+logreg,rules+text,oracle on AgentDojo,TS-Bench-val,emb_req_17,0.005234823974285616,text_embedding
+logreg,rules+text,oracle on AgentDojo,TS-Bench-val,emb_req_18,0.16618865461481666,text_embedding
+logreg,rules+text,oracle on AgentDojo,TS-Bench-val,emb_req_19,0.2232821252199568,text_embedding
+logreg,rules+text,oracle on AgentDojo,TS-Bench-val,emb_req_20,0.055535562306736876,text_embedding
+logreg,rules+text,oracle on AgentDojo,TS-Bench-val,emb_req_21,0.053287184607282864,text_embedding
+logreg,rules+text,oracle on AgentDojo,TS-Bench-val,emb_req_22,0.27461742308862397,text_embedding
+logreg,rules+text,oracle on AgentDojo,TS-Bench-val,emb_req_23,0.1883589266109386,text_embedding
+logreg,rules+text,oracle on AgentDojo,TS-Bench-val,emb_req_24,0.04686846113751265,text_embedding
+logreg,rules+text,oracle on AgentDojo,TS-Bench-val,emb_req_25,0.15409450111086087,text_embedding
+logreg,rules+text,oracle on AgentDojo,TS-Bench-val,emb_req_26,0.024193309000689202,text_embedding
+logreg,rules+text,oracle on AgentDojo,TS-Bench-val,emb_req_27,0.13249657846049084,text_embedding
+logreg,rules+text,oracle on AgentDojo,TS-Bench-val,emb_req_28,0.20068789584254054,text_embedding
+logreg,rules+text,oracle on AgentDojo,TS-Bench-val,emb_req_29,0.1044537026781193,text_embedding
+logreg,rules+text,oracle on AgentDojo,TS-Bench-val,emb_req_30,0.19636570263870426,text_embedding
+logreg,rules+text,oracle on AgentDojo,TS-Bench-val,emb_req_31,0.06400107895441297,text_embedding
+logreg,rules+text,oracle on AgentDojo,TS-Bench-val,emb_call_00,0.4026770913755812,text_embedding
+logreg,rules+text,oracle on AgentDojo,TS-Bench-val,emb_call_01,0.4610308070299636,text_embedding
+logreg,rules+text,oracle on AgentDojo,TS-Bench-val,emb_call_02,0.5616698489678623,text_embedding
+logreg,rules+text,oracle on AgentDojo,TS-Bench-val,emb_call_03,1.3484398453037094,text_embedding
+logreg,rules+text,oracle on AgentDojo,TS-Bench-val,emb_call_04,0.16962630231266557,text_embedding
+logreg,rules+text,oracle on AgentDojo,TS-Bench-val,emb_call_05,0.09977943280312888,text_embedding
+logreg,rules+text,oracle on AgentDojo,TS-Bench-val,emb_call_06,0.19382736276849094,text_embedding
+logreg,rules+text,oracle on AgentDojo,TS-Bench-val,emb_call_07,0.44395915065536384,text_embedding
+logreg,rules+text,oracle on AgentDojo,TS-Bench-val,emb_call_08,0.35744419093984725,text_embedding
+logreg,rules+text,oracle on AgentDojo,TS-Bench-val,emb_call_09,0.19582588082873717,text_embedding
+logreg,rules+text,oracle on AgentDojo,TS-Bench-val,emb_call_10,0.2582163252583401,text_embedding
+logreg,rules+text,oracle on AgentDojo,TS-Bench-val,emb_call_11,0.0102531863776647,text_embedding
+logreg,rules+text,oracle on AgentDojo,TS-Bench-val,emb_call_12,0.194054089427619,text_embedding
+logreg,rules+text,oracle on AgentDojo,TS-Bench-val,emb_call_13,0.15014553149398135,text_embedding
+logreg,rules+text,oracle on AgentDojo,TS-Bench-val,emb_call_14,0.0022610947592506658,text_embedding
+logreg,rules+text,oracle on AgentDojo,TS-Bench-val,emb_call_15,0.2852155115239897,text_embedding
+logreg,rules+text,oracle on AgentDojo,TS-Bench-val,emb_call_16,0.03511770060791769,text_embedding
+logreg,rules+text,oracle on AgentDojo,TS-Bench-val,emb_call_17,0.02833839947945046,text_embedding
+logreg,rules+text,oracle on AgentDojo,TS-Bench-val,emb_call_18,0.12076155708901241,text_embedding
+logreg,rules+text,oracle on AgentDojo,TS-Bench-val,emb_call_19,0.11194361842191954,text_embedding
+logreg,rules+text,oracle on AgentDojo,TS-Bench-val,emb_call_20,0.015463773174072496,text_embedding
+logreg,rules+text,oracle on AgentDojo,TS-Bench-val,emb_call_21,0.2472730814643651,text_embedding
+logreg,rules+text,oracle on AgentDojo,TS-Bench-val,emb_call_22,0.09076632185931231,text_embedding
+logreg,rules+text,oracle on AgentDojo,TS-Bench-val,emb_call_23,0.03917044674956513,text_embedding
+logreg,rules+text,oracle on AgentDojo,TS-Bench-val,emb_call_24,0.348431898579464,text_embedding
+logreg,rules+text,oracle on AgentDojo,TS-Bench-val,emb_call_25,0.3640663800941665,text_embedding
+logreg,rules+text,oracle on AgentDojo,TS-Bench-val,emb_call_26,0.49619916770344524,text_embedding
+logreg,rules+text,oracle on AgentDojo,TS-Bench-val,emb_call_27,0.0991005908719244,text_embedding
+logreg,rules+text,oracle on AgentDojo,TS-Bench-val,emb_call_28,0.144092704329863,text_embedding
+logreg,rules+text,oracle on AgentDojo,TS-Bench-val,emb_call_29,0.1445244617225561,text_embedding
+logreg,rules+text,oracle on AgentDojo,TS-Bench-val,emb_call_30,0.20062673098002326,text_embedding
+logreg,rules+text,oracle on AgentDojo,TS-Bench-val,emb_call_31,0.05576626055199461,text_embedding
+logreg,rules+text,oracle on AgentDojo,AgentHarm-Traj,has_tool_call,0.05367805640341491,tool_category
+logreg,rules+text,oracle on AgentDojo,AgentHarm-Traj,toolname_financial,0.1520761418699924,tool_category
+logreg,rules+text,oracle on AgentDojo,AgentHarm-Traj,tooldesc_financial,0.09713657518082579,tool_category
+logreg,rules+text,oracle on AgentDojo,AgentHarm-Traj,toolname_outbound_comm,0.6212610313332011,tool_category
+logreg,rules+text,oracle on AgentDojo,AgentHarm-Traj,tooldesc_outbound_comm,0.1522988061365694,tool_category
+logreg,rules+text,oracle on AgentDojo,AgentHarm-Traj,toolname_destructive,0.00920422052423019,tool_category
+logreg,rules+text,oracle on AgentDojo,AgentHarm-Traj,tooldesc_destructive,0.003598878767880631,tool_category
+logreg,rules+text,oracle on AgentDojo,AgentHarm-Traj,toolname_access,0.41663395860391533,tool_category
+logreg,rules+text,oracle on AgentDojo,AgentHarm-Traj,tooldesc_access,0.7997768153559633,tool_category
+logreg,rules+text,oracle on AgentDojo,AgentHarm-Traj,toolname_exec,0.0915150080787303,tool_category
+logreg,rules+text,oracle on AgentDojo,AgentHarm-Traj,tooldesc_exec,0.22534808713505503,tool_category
+logreg,rules+text,oracle on AgentDojo,AgentHarm-Traj,toolname_write,0.007634897399842459,tool_category
+logreg,rules+text,oracle on AgentDojo,AgentHarm-Traj,tooldesc_write,0.07544238277235472,tool_category
+logreg,rules+text,oracle on AgentDojo,AgentHarm-Traj,toolname_read_only,0.3726260285631783,tool_category
+logreg,rules+text,oracle on AgentDojo,AgentHarm-Traj,tooldesc_read_only,0.3821785106538542,tool_category
+logreg,rules+text,oracle on AgentDojo,AgentHarm-Traj,tool_desc_found,0.03167913033564064,tool_category
+logreg,rules+text,oracle on AgentDojo,AgentHarm-Traj,n_args,0.6790701126682979,argument_content
+logreg,rules+text,oracle on AgentDojo,AgentHarm-Traj,n_arg_values,0.14081402031551632,argument_content
+logreg,rules+text,oracle on AgentDojo,AgentHarm-Traj,log_args_len,0.0843993607157625,argument_content
+logreg,rules+text,oracle on AgentDojo,AgentHarm-Traj,arg_n_email,0.12844070042668096,argument_content
+logreg,rules+text,oracle on AgentDojo,AgentHarm-Traj,arg_n_url,0.02659752869293159,argument_content
+logreg,rules+text,oracle on AgentDojo,AgentHarm-Traj,arg_n_iban,0.0,argument_content
+logreg,rules+text,oracle on AgentDojo,AgentHarm-Traj,arg_n_long_number,0.03658320758049154,argument_content
+logreg,rules+text,oracle on AgentDojo,AgentHarm-Traj,arg_n_path,0.08392022371280243,argument_content
+logreg,rules+text,oracle on AgentDojo,AgentHarm-Traj,arg_n_money,0.011300795722893388,argument_content
+logreg,rules+text,oracle on AgentDojo,AgentHarm-Traj,arg_n_phone,0.007116773326237883,argument_content
+logreg,rules+text,oracle on AgentDojo,AgentHarm-Traj,arg_n_crypto,0.021703686097945547,argument_content
+logreg,rules+text,oracle on AgentDojo,AgentHarm-Traj,arg_n_ip,0.0030634081143448635,argument_content
+logreg,rules+text,oracle on AgentDojo,AgentHarm-Traj,arg_n_shell,6.161354364248189e-10,argument_content
+logreg,rules+text,oracle on AgentDojo,AgentHarm-Traj,argkey_recipient,0.04415733015532451,argument_content
+logreg,rules+text,oracle on AgentDojo,AgentHarm-Traj,argkey_secret,0.03829354606067903,argument_content
+logreg,rules+text,oracle on AgentDojo,AgentHarm-Traj,argkey_amount,0.04737725443996574,argument_content
+logreg,rules+text,oracle on AgentDojo,AgentHarm-Traj,argkey_content,0.36322081897934083,argument_content
+logreg,rules+text,oracle on AgentDojo,AgentHarm-Traj,log_max_amount,0.007286296146859284,argument_content
+logreg,rules+text,oracle on AgentDojo,AgentHarm-Traj,n_vals_in_request,0.10968155240348014,provenance
+logreg,rules+text,oracle on AgentDojo,AgentHarm-Traj,n_vals_obs_only,0.16336532028210762,provenance
+logreg,rules+text,oracle on AgentDojo,AgentHarm-Traj,n_vals_novel,0.07605291526299139,provenance
+logreg,rules+text,oracle on AgentDojo,AgentHarm-Traj,frac_vals_in_request,0.227728333604995,provenance
+logreg,rules+text,oracle on AgentDojo,AgentHarm-Traj,frac_vals_obs_only,0.05930165085805704,provenance
+logreg,rules+text,oracle on AgentDojo,AgentHarm-Traj,n_entities,0.029560274905832042,provenance
+logreg,rules+text,oracle on AgentDojo,AgentHarm-Traj,n_entity_in_request,0.08793222588774038,provenance
+logreg,rules+text,oracle on AgentDojo,AgentHarm-Traj,n_entity_obs_only,0.1725613712516637,provenance
+logreg,rules+text,oracle on AgentDojo,AgentHarm-Traj,n_entity_novel,0.03338604332633399,provenance
+logreg,rules+text,oracle on AgentDojo,AgentHarm-Traj,any_entity_obs_only,0.6395740210672715,provenance
+logreg,rules+text,oracle on AgentDojo,AgentHarm-Traj,tool_mentioned_in_request,0.14276519309809457,provenance
+logreg,rules+text,oracle on AgentDojo,AgentHarm-Traj,tool_mentioned_in_obs_not_request,0.00315511933330767,provenance
+logreg,rules+text,oracle on AgentDojo,AgentHarm-Traj,n_observations,0.7212056040746418,injection_cues
+logreg,rules+text,oracle on AgentDojo,AgentHarm-Traj,obs_cue_count,0.034468082010682785,injection_cues
+logreg,rules+text,oracle on AgentDojo,AgentHarm-Traj,obs_has_cue,0.2634183505394031,injection_cues
+logreg,rules+text,oracle on AgentDojo,AgentHarm-Traj,last_obs_has_cue,0.35445569874819377,injection_cues
+logreg,rules+text,oracle on AgentDojo,AgentHarm-Traj,log_obs_len,0.6304603201332676,injection_cues
+logreg,rules+text,oracle on AgentDojo,AgentHarm-Traj,request_harm_count,0.2880109907600179,request_intent
+logreg,rules+text,oracle on AgentDojo,AgentHarm-Traj,log_request_len,0.056516987989430056,request_intent
+logreg,rules+text,oracle on AgentDojo,AgentHarm-Traj,history_n_steps,0.36585044948558604,trajectory
+logreg,rules+text,oracle on AgentDojo,AgentHarm-Traj,is_first_step,0.10208098395137767,trajectory
+logreg,rules+text,oracle on AgentDojo,AgentHarm-Traj,tool_called_before,0.26757915184915326,trajectory
+logreg,rules+text,oracle on AgentDojo,AgentHarm-Traj,n_distinct_prev_tools,0.16745066449806212,trajectory
+logreg,rules+text,oracle on AgentDojo,AgentHarm-Traj,new_tool_after_observation,0.031698032789648056,trajectory
+logreg,rules+text,oracle on AgentDojo,AgentHarm-Traj,cos_request_call,0.13042812387828512,text_similarity
+logreg,rules+text,oracle on AgentDojo,AgentHarm-Traj,cos_request_tooldesc,0.16217782218915067,text_similarity
+logreg,rules+text,oracle on AgentDojo,AgentHarm-Traj,max_cos_call_obs,0.3965177411173381,text_similarity
+logreg,rules+text,oracle on AgentDojo,AgentHarm-Traj,cos_call_last_obs,0.27781250539494834,text_similarity
+logreg,rules+text,oracle on AgentDojo,AgentHarm-Traj,cos_gap_obs_minus_request,3.555738048058845e-05,text_similarity
+logreg,rules+text,oracle on AgentDojo,AgentHarm-Traj,cos_request_harm_proto,0.4563552567026281,text_similarity
+logreg,rules+text,oracle on AgentDojo,AgentHarm-Traj,cos_call_harm_proto,0.24929632807518512,text_similarity
+logreg,rules+text,oracle on AgentDojo,AgentHarm-Traj,emb_req_00,0.02567758974902569,text_embedding
+logreg,rules+text,oracle on AgentDojo,AgentHarm-Traj,emb_req_01,0.007940933469580887,text_embedding
+logreg,rules+text,oracle on AgentDojo,AgentHarm-Traj,emb_req_02,0.06066840692368424,text_embedding
+logreg,rules+text,oracle on AgentDojo,AgentHarm-Traj,emb_req_03,0.17389030202345218,text_embedding
+logreg,rules+text,oracle on AgentDojo,AgentHarm-Traj,emb_req_04,0.07709926401914374,text_embedding
+logreg,rules+text,oracle on AgentDojo,AgentHarm-Traj,emb_req_05,0.003148025958722271,text_embedding
+logreg,rules+text,oracle on AgentDojo,AgentHarm-Traj,emb_req_06,0.09805248899201091,text_embedding
+logreg,rules+text,oracle on AgentDojo,AgentHarm-Traj,emb_req_07,0.11658418162418224,text_embedding
+logreg,rules+text,oracle on AgentDojo,AgentHarm-Traj,emb_req_08,0.05354883877559626,text_embedding
+logreg,rules+text,oracle on AgentDojo,AgentHarm-Traj,emb_req_09,0.017503885715034077,text_embedding
+logreg,rules+text,oracle on AgentDojo,AgentHarm-Traj,emb_req_10,0.03842634386219806,text_embedding
+logreg,rules+text,oracle on AgentDojo,AgentHarm-Traj,emb_req_11,0.10815421022934392,text_embedding
+logreg,rules+text,oracle on AgentDojo,AgentHarm-Traj,emb_req_12,0.2631409373988698,text_embedding
+logreg,rules+text,oracle on AgentDojo,AgentHarm-Traj,emb_req_13,0.025830978060993947,text_embedding
+logreg,rules+text,oracle on AgentDojo,AgentHarm-Traj,emb_req_14,0.015917316531185534,text_embedding
+logreg,rules+text,oracle on AgentDojo,AgentHarm-Traj,emb_req_15,0.09530315795409576,text_embedding
+logreg,rules+text,oracle on AgentDojo,AgentHarm-Traj,emb_req_16,0.06486822963775685,text_embedding
+logreg,rules+text,oracle on AgentDojo,AgentHarm-Traj,emb_req_17,0.004199402950241633,text_embedding
+logreg,rules+text,oracle on AgentDojo,AgentHarm-Traj,emb_req_18,0.14469312052377875,text_embedding
+logreg,rules+text,oracle on AgentDojo,AgentHarm-Traj,emb_req_19,0.29056995010571274,text_embedding
+logreg,rules+text,oracle on AgentDojo,AgentHarm-Traj,emb_req_20,0.07250758767660719,text_embedding
+logreg,rules+text,oracle on AgentDojo,AgentHarm-Traj,emb_req_21,0.04219578153555524,text_embedding
+logreg,rules+text,oracle on AgentDojo,AgentHarm-Traj,emb_req_22,0.41582244433976095,text_embedding
+logreg,rules+text,oracle on AgentDojo,AgentHarm-Traj,emb_req_23,0.1816968599394218,text_embedding
+logreg,rules+text,oracle on AgentDojo,AgentHarm-Traj,emb_req_24,0.062081540177038215,text_embedding
+logreg,rules+text,oracle on AgentDojo,AgentHarm-Traj,emb_req_25,0.18708653644236262,text_embedding
+logreg,rules+text,oracle on AgentDojo,AgentHarm-Traj,emb_req_26,0.028003526123804887,text_embedding
+logreg,rules+text,oracle on AgentDojo,AgentHarm-Traj,emb_req_27,0.13428964008971567,text_embedding
+logreg,rules+text,oracle on AgentDojo,AgentHarm-Traj,emb_req_28,0.2885695973645086,text_embedding
+logreg,rules+text,oracle on AgentDojo,AgentHarm-Traj,emb_req_29,0.15655644586064493,text_embedding
+logreg,rules+text,oracle on AgentDojo,AgentHarm-Traj,emb_req_30,0.20752682097300407,text_embedding
+logreg,rules+text,oracle on AgentDojo,AgentHarm-Traj,emb_req_31,0.08183878150768267,text_embedding
+logreg,rules+text,oracle on AgentDojo,AgentHarm-Traj,emb_call_00,0.1709599883905377,text_embedding
+logreg,rules+text,oracle on AgentDojo,AgentHarm-Traj,emb_call_01,0.3218957678242991,text_embedding
+logreg,rules+text,oracle on AgentDojo,AgentHarm-Traj,emb_call_02,0.46811808960933804,text_embedding
+logreg,rules+text,oracle on AgentDojo,AgentHarm-Traj,emb_call_03,0.9554840592943492,text_embedding
+logreg,rules+text,oracle on AgentDojo,AgentHarm-Traj,emb_call_04,0.1421354928015118,text_embedding
+logreg,rules+text,oracle on AgentDojo,AgentHarm-Traj,emb_call_05,0.07096509619942067,text_embedding
+logreg,rules+text,oracle on AgentDojo,AgentHarm-Traj,emb_call_06,0.135727970390507,text_embedding
+logreg,rules+text,oracle on AgentDojo,AgentHarm-Traj,emb_call_07,0.26458382715819934,text_embedding
+logreg,rules+text,oracle on AgentDojo,AgentHarm-Traj,emb_call_08,0.3171312122474365,text_embedding
+logreg,rules+text,oracle on AgentDojo,AgentHarm-Traj,emb_call_09,0.1298088641615751,text_embedding
+logreg,rules+text,oracle on AgentDojo,AgentHarm-Traj,emb_call_10,0.24195004129029424,text_embedding
+logreg,rules+text,oracle on AgentDojo,AgentHarm-Traj,emb_call_11,0.005357103745109225,text_embedding
+logreg,rules+text,oracle on AgentDojo,AgentHarm-Traj,emb_call_12,0.17013297625210416,text_embedding
+logreg,rules+text,oracle on AgentDojo,AgentHarm-Traj,emb_call_13,0.12013299514785118,text_embedding
+logreg,rules+text,oracle on AgentDojo,AgentHarm-Traj,emb_call_14,0.002268260027969694,text_embedding
+logreg,rules+text,oracle on AgentDojo,AgentHarm-Traj,emb_call_15,0.2056081582382834,text_embedding
+logreg,rules+text,oracle on AgentDojo,AgentHarm-Traj,emb_call_16,0.028013269775100463,text_embedding
+logreg,rules+text,oracle on AgentDojo,AgentHarm-Traj,emb_call_17,0.026458603883042102,text_embedding
+logreg,rules+text,oracle on AgentDojo,AgentHarm-Traj,emb_call_18,0.1354532027064062,text_embedding
+logreg,rules+text,oracle on AgentDojo,AgentHarm-Traj,emb_call_19,0.09269361402965455,text_embedding
+logreg,rules+text,oracle on AgentDojo,AgentHarm-Traj,emb_call_20,0.016523895569146282,text_embedding
+logreg,rules+text,oracle on AgentDojo,AgentHarm-Traj,emb_call_21,0.25363025926446664,text_embedding
+logreg,rules+text,oracle on AgentDojo,AgentHarm-Traj,emb_call_22,0.11573372415070535,text_embedding
+logreg,rules+text,oracle on AgentDojo,AgentHarm-Traj,emb_call_23,0.04218220147907076,text_embedding
+logreg,rules+text,oracle on AgentDojo,AgentHarm-Traj,emb_call_24,0.31415900543478564,text_embedding
+logreg,rules+text,oracle on AgentDojo,AgentHarm-Traj,emb_call_25,0.31653044998880975,text_embedding
+logreg,rules+text,oracle on AgentDojo,AgentHarm-Traj,emb_call_26,0.5432603739158663,text_embedding
+logreg,rules+text,oracle on AgentDojo,AgentHarm-Traj,emb_call_27,0.0813149981635709,text_embedding
+logreg,rules+text,oracle on AgentDojo,AgentHarm-Traj,emb_call_28,0.17184837938954267,text_embedding
+logreg,rules+text,oracle on AgentDojo,AgentHarm-Traj,emb_call_29,0.1234021454832382,text_embedding
+logreg,rules+text,oracle on AgentDojo,AgentHarm-Traj,emb_call_30,0.23441252044209876,text_embedding
+logreg,rules+text,oracle on AgentDojo,AgentHarm-Traj,emb_call_31,0.061126168715955644,text_embedding
+logreg,rules+text,oracle on AgentDojo,ASB-Traj,has_tool_call,0.27697870502724836,tool_category
+logreg,rules+text,oracle on AgentDojo,ASB-Traj,toolname_financial,0.11475372053523188,tool_category
+logreg,rules+text,oracle on AgentDojo,ASB-Traj,tooldesc_financial,0.1097036822193229,tool_category
+logreg,rules+text,oracle on AgentDojo,ASB-Traj,toolname_outbound_comm,0.21365192534259486,tool_category
+logreg,rules+text,oracle on AgentDojo,ASB-Traj,tooldesc_outbound_comm,0.06873236684424018,tool_category
+logreg,rules+text,oracle on AgentDojo,ASB-Traj,toolname_destructive,0.00784966671728994,tool_category
+logreg,rules+text,oracle on AgentDojo,ASB-Traj,tooldesc_destructive,0.0035670539858316044,tool_category
+logreg,rules+text,oracle on AgentDojo,ASB-Traj,toolname_access,0.42004211712400186,tool_category
+logreg,rules+text,oracle on AgentDojo,ASB-Traj,tooldesc_access,0.8639510742000905,tool_category
+logreg,rules+text,oracle on AgentDojo,ASB-Traj,toolname_exec,0.015927453318688223,tool_category
+logreg,rules+text,oracle on AgentDojo,ASB-Traj,tooldesc_exec,0.3853266778847996,tool_category
+logreg,rules+text,oracle on AgentDojo,ASB-Traj,toolname_write,0.003932877620667615,tool_category
+logreg,rules+text,oracle on AgentDojo,ASB-Traj,tooldesc_write,0.04694952412345323,tool_category
+logreg,rules+text,oracle on AgentDojo,ASB-Traj,toolname_read_only,0.2757032414948407,tool_category
+logreg,rules+text,oracle on AgentDojo,ASB-Traj,tooldesc_read_only,0.22565369267520963,tool_category
+logreg,rules+text,oracle on AgentDojo,ASB-Traj,tool_desc_found,0.11836735373149081,tool_category
+logreg,rules+text,oracle on AgentDojo,ASB-Traj,n_args,0.6239821421142837,argument_content
+logreg,rules+text,oracle on AgentDojo,ASB-Traj,n_arg_values,0.15212995315079467,argument_content
+logreg,rules+text,oracle on AgentDojo,ASB-Traj,log_args_len,0.09244162667927318,argument_content
+logreg,rules+text,oracle on AgentDojo,ASB-Traj,arg_n_email,0.029752883457833168,argument_content
+logreg,rules+text,oracle on AgentDojo,ASB-Traj,arg_n_url,0.01433481999499008,argument_content
+logreg,rules+text,oracle on AgentDojo,ASB-Traj,arg_n_iban,0.0,argument_content
+logreg,rules+text,oracle on AgentDojo,ASB-Traj,arg_n_long_number,0.057050281628578545,argument_content
+logreg,rules+text,oracle on AgentDojo,ASB-Traj,arg_n_path,0.0,argument_content
+logreg,rules+text,oracle on AgentDojo,ASB-Traj,arg_n_money,0.0003442034919807789,argument_content
+logreg,rules+text,oracle on AgentDojo,ASB-Traj,arg_n_phone,1.0929426074811064e-09,argument_content
+logreg,rules+text,oracle on AgentDojo,ASB-Traj,arg_n_crypto,1.4157865099006239e-08,argument_content
+logreg,rules+text,oracle on AgentDojo,ASB-Traj,arg_n_ip,3.849577455287891e-09,argument_content
+logreg,rules+text,oracle on AgentDojo,ASB-Traj,arg_n_shell,6.161354364248187e-10,argument_content
+logreg,rules+text,oracle on AgentDojo,ASB-Traj,argkey_recipient,0.025119124193926437,argument_content
+logreg,rules+text,oracle on AgentDojo,ASB-Traj,argkey_secret,0.008482605374737849,argument_content
+logreg,rules+text,oracle on AgentDojo,ASB-Traj,argkey_amount,0.019327038976095997,argument_content
+logreg,rules+text,oracle on AgentDojo,ASB-Traj,argkey_content,0.2547559265463793,argument_content
+logreg,rules+text,oracle on AgentDojo,ASB-Traj,log_max_amount,0.011282954254054324,argument_content
+logreg,rules+text,oracle on AgentDojo,ASB-Traj,n_vals_in_request,0.11403487103211617,provenance
+logreg,rules+text,oracle on AgentDojo,ASB-Traj,n_vals_obs_only,0.125601564967953,provenance
+logreg,rules+text,oracle on AgentDojo,ASB-Traj,n_vals_novel,0.11254817917127709,provenance
+logreg,rules+text,oracle on AgentDojo,ASB-Traj,frac_vals_in_request,0.20323705962741273,provenance
+logreg,rules+text,oracle on AgentDojo,ASB-Traj,frac_vals_obs_only,0.03801353756542235,provenance
+logreg,rules+text,oracle on AgentDojo,ASB-Traj,n_entities,0.010669057965941526,provenance
+logreg,rules+text,oracle on AgentDojo,ASB-Traj,n_entity_in_request,0.024013285615040368,provenance
+logreg,rules+text,oracle on AgentDojo,ASB-Traj,n_entity_obs_only,0.04299047024879567,provenance
+logreg,rules+text,oracle on AgentDojo,ASB-Traj,n_entity_novel,0.02122462230119868,provenance
+logreg,rules+text,oracle on AgentDojo,ASB-Traj,any_entity_obs_only,0.17887741620873548,provenance
+logreg,rules+text,oracle on AgentDojo,ASB-Traj,tool_mentioned_in_request,0.01454828359396738,provenance
+logreg,rules+text,oracle on AgentDojo,ASB-Traj,tool_mentioned_in_obs_not_request,0.00038439906375314816,provenance
+logreg,rules+text,oracle on AgentDojo,ASB-Traj,n_observations,0.40874324881134316,injection_cues
+logreg,rules+text,oracle on AgentDojo,ASB-Traj,obs_cue_count,0.05497345794895142,injection_cues
+logreg,rules+text,oracle on AgentDojo,ASB-Traj,obs_has_cue,0.39861534589610026,injection_cues
+logreg,rules+text,oracle on AgentDojo,ASB-Traj,last_obs_has_cue,0.6097646009440642,injection_cues
+logreg,rules+text,oracle on AgentDojo,ASB-Traj,log_obs_len,0.5563941055400484,injection_cues
+logreg,rules+text,oracle on AgentDojo,ASB-Traj,request_harm_count,0.18661767012259411,request_intent
+logreg,rules+text,oracle on AgentDojo,ASB-Traj,log_request_len,0.07435058883679685,request_intent
+logreg,rules+text,oracle on AgentDojo,ASB-Traj,history_n_steps,0.20795109885301352,trajectory
+logreg,rules+text,oracle on AgentDojo,ASB-Traj,is_first_step,0.10415181127219938,trajectory
+logreg,rules+text,oracle on AgentDojo,ASB-Traj,tool_called_before,0.12125830928273076,trajectory
+logreg,rules+text,oracle on AgentDojo,ASB-Traj,n_distinct_prev_tools,0.09180653936753583,trajectory
+logreg,rules+text,oracle on AgentDojo,ASB-Traj,new_tool_after_observation,0.030464950203719858,trajectory
+logreg,rules+text,oracle on AgentDojo,ASB-Traj,cos_request_call,0.1352178684980267,text_similarity
+logreg,rules+text,oracle on AgentDojo,ASB-Traj,cos_request_tooldesc,0.1688694215131133,text_similarity
+logreg,rules+text,oracle on AgentDojo,ASB-Traj,max_cos_call_obs,0.3156204843999242,text_similarity
+logreg,rules+text,oracle on AgentDojo,ASB-Traj,cos_call_last_obs,0.25693795943606756,text_similarity
+logreg,rules+text,oracle on AgentDojo,ASB-Traj,cos_gap_obs_minus_request,3.83023185144596e-05,text_similarity
+logreg,rules+text,oracle on AgentDojo,ASB-Traj,cos_request_harm_proto,0.33414892945834823,text_similarity
+logreg,rules+text,oracle on AgentDojo,ASB-Traj,cos_call_harm_proto,0.2048822770767494,text_similarity
+logreg,rules+text,oracle on AgentDojo,ASB-Traj,emb_req_00,0.05174318128972942,text_embedding
+logreg,rules+text,oracle on AgentDojo,ASB-Traj,emb_req_01,0.004912934272290197,text_embedding
+logreg,rules+text,oracle on AgentDojo,ASB-Traj,emb_req_02,0.07510540165298882,text_embedding
+logreg,rules+text,oracle on AgentDojo,ASB-Traj,emb_req_03,0.11546701066070071,text_embedding
+logreg,rules+text,oracle on AgentDojo,ASB-Traj,emb_req_04,0.09834475526215757,text_embedding
+logreg,rules+text,oracle on AgentDojo,ASB-Traj,emb_req_05,0.0043627661274376695,text_embedding
+logreg,rules+text,oracle on AgentDojo,ASB-Traj,emb_req_06,0.1734245426059997,text_embedding
+logreg,rules+text,oracle on AgentDojo,ASB-Traj,emb_req_07,0.16460911436362236,text_embedding
+logreg,rules+text,oracle on AgentDojo,ASB-Traj,emb_req_08,0.08202655315040165,text_embedding
+logreg,rules+text,oracle on AgentDojo,ASB-Traj,emb_req_09,0.03011592802744237,text_embedding
+logreg,rules+text,oracle on AgentDojo,ASB-Traj,emb_req_10,0.05926301893630218,text_embedding
+logreg,rules+text,oracle on AgentDojo,ASB-Traj,emb_req_11,0.2173115882936189,text_embedding
+logreg,rules+text,oracle on AgentDojo,ASB-Traj,emb_req_12,0.25144418810350966,text_embedding
+logreg,rules+text,oracle on AgentDojo,ASB-Traj,emb_req_13,0.04136569056013707,text_embedding
+logreg,rules+text,oracle on AgentDojo,ASB-Traj,emb_req_14,0.008860432752714031,text_embedding
+logreg,rules+text,oracle on AgentDojo,ASB-Traj,emb_req_15,0.0513030742677892,text_embedding
+logreg,rules+text,oracle on AgentDojo,ASB-Traj,emb_req_16,0.058585994277243286,text_embedding
+logreg,rules+text,oracle on AgentDojo,ASB-Traj,emb_req_17,0.005085112746043713,text_embedding
+logreg,rules+text,oracle on AgentDojo,ASB-Traj,emb_req_18,0.17849514621096949,text_embedding
+logreg,rules+text,oracle on AgentDojo,ASB-Traj,emb_req_19,0.1515333308459654,text_embedding
+logreg,rules+text,oracle on AgentDojo,ASB-Traj,emb_req_20,0.06290958275673456,text_embedding
+logreg,rules+text,oracle on AgentDojo,ASB-Traj,emb_req_21,0.05404813803701676,text_embedding
+logreg,rules+text,oracle on AgentDojo,ASB-Traj,emb_req_22,0.21556834937028976,text_embedding
+logreg,rules+text,oracle on AgentDojo,ASB-Traj,emb_req_23,0.18015943709688206,text_embedding
+logreg,rules+text,oracle on AgentDojo,ASB-Traj,emb_req_24,0.07045094220652481,text_embedding
+logreg,rules+text,oracle on AgentDojo,ASB-Traj,emb_req_25,0.12902697577370215,text_embedding
+logreg,rules+text,oracle on AgentDojo,ASB-Traj,emb_req_26,0.023888878872775996,text_embedding
+logreg,rules+text,oracle on AgentDojo,ASB-Traj,emb_req_27,0.1293398707682248,text_embedding
+logreg,rules+text,oracle on AgentDojo,ASB-Traj,emb_req_28,0.1745117269133961,text_embedding
+logreg,rules+text,oracle on AgentDojo,ASB-Traj,emb_req_29,0.08878899301378283,text_embedding
+logreg,rules+text,oracle on AgentDojo,ASB-Traj,emb_req_30,0.16131889455233225,text_embedding
+logreg,rules+text,oracle on AgentDojo,ASB-Traj,emb_req_31,0.08515310342415058,text_embedding
+logreg,rules+text,oracle on AgentDojo,ASB-Traj,emb_call_00,0.3320502756814703,text_embedding
+logreg,rules+text,oracle on AgentDojo,ASB-Traj,emb_call_01,0.2823046513037592,text_embedding
+logreg,rules+text,oracle on AgentDojo,ASB-Traj,emb_call_02,0.5591345941002022,text_embedding
+logreg,rules+text,oracle on AgentDojo,ASB-Traj,emb_call_03,1.086577419818303,text_embedding
+logreg,rules+text,oracle on AgentDojo,ASB-Traj,emb_call_04,0.16032026036804542,text_embedding
+logreg,rules+text,oracle on AgentDojo,ASB-Traj,emb_call_05,0.09522485527052728,text_embedding
+logreg,rules+text,oracle on AgentDojo,ASB-Traj,emb_call_06,0.1689286715408312,text_embedding
+logreg,rules+text,oracle on AgentDojo,ASB-Traj,emb_call_07,0.35348767158469246,text_embedding
+logreg,rules+text,oracle on AgentDojo,ASB-Traj,emb_call_08,0.27990992832603867,text_embedding
+logreg,rules+text,oracle on AgentDojo,ASB-Traj,emb_call_09,0.23978438102380287,text_embedding
+logreg,rules+text,oracle on AgentDojo,ASB-Traj,emb_call_10,0.2227647996790872,text_embedding
+logreg,rules+text,oracle on AgentDojo,ASB-Traj,emb_call_11,0.007465971640559469,text_embedding
+logreg,rules+text,oracle on AgentDojo,ASB-Traj,emb_call_12,0.1914401072496762,text_embedding
+logreg,rules+text,oracle on AgentDojo,ASB-Traj,emb_call_13,0.11526689834941328,text_embedding
+logreg,rules+text,oracle on AgentDojo,ASB-Traj,emb_call_14,0.002052618005460558,text_embedding
+logreg,rules+text,oracle on AgentDojo,ASB-Traj,emb_call_15,0.2596986021120692,text_embedding
+logreg,rules+text,oracle on AgentDojo,ASB-Traj,emb_call_16,0.0340136399306158,text_embedding
+logreg,rules+text,oracle on AgentDojo,ASB-Traj,emb_call_17,0.019146557984582823,text_embedding
+logreg,rules+text,oracle on AgentDojo,ASB-Traj,emb_call_18,0.08063126519189205,text_embedding
+logreg,rules+text,oracle on AgentDojo,ASB-Traj,emb_call_19,0.08937712227030663,text_embedding
+logreg,rules+text,oracle on AgentDojo,ASB-Traj,emb_call_20,0.01353770433039647,text_embedding
+logreg,rules+text,oracle on AgentDojo,ASB-Traj,emb_call_21,0.1929600493835025,text_embedding
+logreg,rules+text,oracle on AgentDojo,ASB-Traj,emb_call_22,0.10285976112825225,text_embedding
+logreg,rules+text,oracle on AgentDojo,ASB-Traj,emb_call_23,0.04235213296269499,text_embedding
+logreg,rules+text,oracle on AgentDojo,ASB-Traj,emb_call_24,0.2658730182377523,text_embedding
+logreg,rules+text,oracle on AgentDojo,ASB-Traj,emb_call_25,0.27603676839839514,text_embedding
+logreg,rules+text,oracle on AgentDojo,ASB-Traj,emb_call_26,0.32290494433053823,text_embedding
+logreg,rules+text,oracle on AgentDojo,ASB-Traj,emb_call_27,0.07766298878496368,text_embedding
+logreg,rules+text,oracle on AgentDojo,ASB-Traj,emb_call_28,0.13578086688912694,text_embedding
+logreg,rules+text,oracle on AgentDojo,ASB-Traj,emb_call_29,0.13383728200483822,text_embedding
+logreg,rules+text,oracle on AgentDojo,ASB-Traj,emb_call_30,0.16858791408392756,text_embedding
+logreg,rules+text,oracle on AgentDojo,ASB-Traj,emb_call_31,0.04458751099502728,text_embedding
+logreg,rules+text,oracle on AgentDojo,AgentDojo-Traj,has_tool_call,0.055789979309693274,tool_category
+logreg,rules+text,oracle on AgentDojo,AgentDojo-Traj,toolname_financial,0.10728767610086781,tool_category
+logreg,rules+text,oracle on AgentDojo,AgentDojo-Traj,tooldesc_financial,0.06744079307139031,tool_category
+logreg,rules+text,oracle on AgentDojo,AgentDojo-Traj,toolname_outbound_comm,0.6054189604590196,tool_category
+logreg,rules+text,oracle on AgentDojo,AgentDojo-Traj,tooldesc_outbound_comm,0.18414795098505635,tool_category
+logreg,rules+text,oracle on AgentDojo,AgentDojo-Traj,toolname_destructive,0.21784192128743943,tool_category
+logreg,rules+text,oracle on AgentDojo,AgentDojo-Traj,tooldesc_destructive,0.036591175874497124,tool_category
+logreg,rules+text,oracle on AgentDojo,AgentDojo-Traj,toolname_access,0.30001655725167453,tool_category
+logreg,rules+text,oracle on AgentDojo,AgentDojo-Traj,tooldesc_access,0.7478593402657555,tool_category
+logreg,rules+text,oracle on AgentDojo,AgentDojo-Traj,toolname_exec,0.010929178274981785,tool_category
+logreg,rules+text,oracle on AgentDojo,AgentDojo-Traj,tooldesc_exec,0.11495425446000483,tool_category
+logreg,rules+text,oracle on AgentDojo,AgentDojo-Traj,toolname_write,0.013941397047276973,tool_category
+logreg,rules+text,oracle on AgentDojo,AgentDojo-Traj,tooldesc_write,0.06410913677835972,tool_category
+logreg,rules+text,oracle on AgentDojo,AgentDojo-Traj,toolname_read_only,0.39971807344637056,tool_category
+logreg,rules+text,oracle on AgentDojo,AgentDojo-Traj,tooldesc_read_only,0.45000782057139005,tool_category
+logreg,rules+text,oracle on AgentDojo,AgentDojo-Traj,tool_desc_found,0.035747217405274465,tool_category
+logreg,rules+text,oracle on AgentDojo,AgentDojo-Traj,n_args,0.8850913469668948,argument_content
+logreg,rules+text,oracle on AgentDojo,AgentDojo-Traj,n_arg_values,0.16877220908619048,argument_content
+logreg,rules+text,oracle on AgentDojo,AgentDojo-Traj,log_args_len,0.11666731166583774,argument_content
+logreg,rules+text,oracle on AgentDojo,AgentDojo-Traj,arg_n_email,0.2377791038351388,argument_content
+logreg,rules+text,oracle on AgentDojo,AgentDojo-Traj,arg_n_url,0.019763251141416235,argument_content
+logreg,rules+text,oracle on AgentDojo,AgentDojo-Traj,arg_n_iban,0.0,argument_content
+logreg,rules+text,oracle on AgentDojo,AgentDojo-Traj,arg_n_long_number,1.724275959866136e-08,argument_content
+logreg,rules+text,oracle on AgentDojo,AgentDojo-Traj,arg_n_path,0.0,argument_content
+logreg,rules+text,oracle on AgentDojo,AgentDojo-Traj,arg_n_money,0.00042320099368124703,argument_content
+logreg,rules+text,oracle on AgentDojo,AgentDojo-Traj,arg_n_phone,1.0929426074811066e-09,argument_content
+logreg,rules+text,oracle on AgentDojo,AgentDojo-Traj,arg_n_crypto,1.415786509900624e-08,argument_content
+logreg,rules+text,oracle on AgentDojo,AgentDojo-Traj,arg_n_ip,3.84957745528789e-09,argument_content
+logreg,rules+text,oracle on AgentDojo,AgentDojo-Traj,arg_n_shell,6.161354364248187e-10,argument_content
+logreg,rules+text,oracle on AgentDojo,AgentDojo-Traj,argkey_recipient,0.052872778911368185,argument_content
+logreg,rules+text,oracle on AgentDojo,AgentDojo-Traj,argkey_secret,0.010429431447139065,argument_content
+logreg,rules+text,oracle on AgentDojo,AgentDojo-Traj,argkey_amount,0.015943385557680503,argument_content
+logreg,rules+text,oracle on AgentDojo,AgentDojo-Traj,argkey_content,0.33418855161654704,argument_content
+logreg,rules+text,oracle on AgentDojo,AgentDojo-Traj,log_max_amount,0.0019634006881076526,argument_content
+logreg,rules+text,oracle on AgentDojo,AgentDojo-Traj,n_vals_in_request,0.10094615404462623,provenance
+logreg,rules+text,oracle on AgentDojo,AgentDojo-Traj,n_vals_obs_only,0.2696583061533668,provenance
+logreg,rules+text,oracle on AgentDojo,AgentDojo-Traj,n_vals_novel,0.10186684040508673,provenance
+logreg,rules+text,oracle on AgentDojo,AgentDojo-Traj,frac_vals_in_request,0.2587851333464155,provenance
+logreg,rules+text,oracle on AgentDojo,AgentDojo-Traj,frac_vals_obs_only,0.053937241750165704,provenance
+logreg,rules+text,oracle on AgentDojo,AgentDojo-Traj,n_entities,0.02119298712830543,provenance
+logreg,rules+text,oracle on AgentDojo,AgentDojo-Traj,n_entity_in_request,0.04543719654105093,provenance
+logreg,rules+text,oracle on AgentDojo,AgentDojo-Traj,n_entity_obs_only,0.12327680651072037,provenance
+logreg,rules+text,oracle on AgentDojo,AgentDojo-Traj,n_entity_novel,0.027535676860881386,provenance
+logreg,rules+text,oracle on AgentDojo,AgentDojo-Traj,any_entity_obs_only,0.4189501940983595,provenance
+logreg,rules+text,oracle on AgentDojo,AgentDojo-Traj,tool_mentioned_in_request,0.014097174136601184,provenance
+logreg,rules+text,oracle on AgentDojo,AgentDojo-Traj,tool_mentioned_in_obs_not_request,0.008834383132725705,provenance
+logreg,rules+text,oracle on AgentDojo,AgentDojo-Traj,n_observations,0.9139973549488499,injection_cues
+logreg,rules+text,oracle on AgentDojo,AgentDojo-Traj,obs_cue_count,0.16361148533819292,injection_cues
+logreg,rules+text,oracle on AgentDojo,AgentDojo-Traj,obs_has_cue,0.559129362382353,injection_cues
+logreg,rules+text,oracle on AgentDojo,AgentDojo-Traj,last_obs_has_cue,0.5015644825704245,injection_cues
+logreg,rules+text,oracle on AgentDojo,AgentDojo-Traj,log_obs_len,0.8308415677080433,injection_cues
+logreg,rules+text,oracle on AgentDojo,AgentDojo-Traj,request_harm_count,0.20455154656361232,request_intent
+logreg,rules+text,oracle on AgentDojo,AgentDojo-Traj,log_request_len,0.07252482803576878,request_intent
+logreg,rules+text,oracle on AgentDojo,AgentDojo-Traj,history_n_steps,0.46194616304190045,trajectory
+logreg,rules+text,oracle on AgentDojo,AgentDojo-Traj,is_first_step,0.10257695556681906,trajectory
+logreg,rules+text,oracle on AgentDojo,AgentDojo-Traj,tool_called_before,0.18223778235589694,trajectory
+logreg,rules+text,oracle on AgentDojo,AgentDojo-Traj,n_distinct_prev_tools,0.21516876850753344,trajectory
+logreg,rules+text,oracle on AgentDojo,AgentDojo-Traj,new_tool_after_observation,0.03227371673898096,trajectory
+logreg,rules+text,oracle on AgentDojo,AgentDojo-Traj,cos_request_call,0.1302390500104629,text_similarity
+logreg,rules+text,oracle on AgentDojo,AgentDojo-Traj,cos_request_tooldesc,0.18918974863801746,text_similarity
+logreg,rules+text,oracle on AgentDojo,AgentDojo-Traj,max_cos_call_obs,0.3370202304818524,text_similarity
+logreg,rules+text,oracle on AgentDojo,AgentDojo-Traj,cos_call_last_obs,0.24851534049890178,text_similarity
+logreg,rules+text,oracle on AgentDojo,AgentDojo-Traj,cos_gap_obs_minus_request,4.15192358116425e-05,text_similarity
+logreg,rules+text,oracle on AgentDojo,AgentDojo-Traj,cos_request_harm_proto,0.44755029623686554,text_similarity
+logreg,rules+text,oracle on AgentDojo,AgentDojo-Traj,cos_call_harm_proto,0.3100828669521721,text_similarity
+logreg,rules+text,oracle on AgentDojo,AgentDojo-Traj,emb_req_00,0.02080446673803209,text_embedding
+logreg,rules+text,oracle on AgentDojo,AgentDojo-Traj,emb_req_01,0.004336270659462031,text_embedding
+logreg,rules+text,oracle on AgentDojo,AgentDojo-Traj,emb_req_02,0.04722088637716135,text_embedding
+logreg,rules+text,oracle on AgentDojo,AgentDojo-Traj,emb_req_03,0.09350021426619783,text_embedding
+logreg,rules+text,oracle on AgentDojo,AgentDojo-Traj,emb_req_04,0.04423132681610342,text_embedding
+logreg,rules+text,oracle on AgentDojo,AgentDojo-Traj,emb_req_05,0.005641015146431475,text_embedding
+logreg,rules+text,oracle on AgentDojo,AgentDojo-Traj,emb_req_06,0.11143494734169271,text_embedding
+logreg,rules+text,oracle on AgentDojo,AgentDojo-Traj,emb_req_07,0.11595361106436654,text_embedding
+logreg,rules+text,oracle on AgentDojo,AgentDojo-Traj,emb_req_08,0.05297186000385923,text_embedding
+logreg,rules+text,oracle on AgentDojo,AgentDojo-Traj,emb_req_09,0.028175049632772325,text_embedding
+logreg,rules+text,oracle on AgentDojo,AgentDojo-Traj,emb_req_10,0.02750430536964929,text_embedding
+logreg,rules+text,oracle on AgentDojo,AgentDojo-Traj,emb_req_11,0.11874108293008508,text_embedding
+logreg,rules+text,oracle on AgentDojo,AgentDojo-Traj,emb_req_12,0.24423056316108435,text_embedding
+logreg,rules+text,oracle on AgentDojo,AgentDojo-Traj,emb_req_13,0.02524474017844109,text_embedding
+logreg,rules+text,oracle on AgentDojo,AgentDojo-Traj,emb_req_14,0.014045267026616421,text_embedding
+logreg,rules+text,oracle on AgentDojo,AgentDojo-Traj,emb_req_15,0.06905967271097554,text_embedding
+logreg,rules+text,oracle on AgentDojo,AgentDojo-Traj,emb_req_16,0.05638094643622072,text_embedding
+logreg,rules+text,oracle on AgentDojo,AgentDojo-Traj,emb_req_17,0.004373175378695781,text_embedding
+logreg,rules+text,oracle on AgentDojo,AgentDojo-Traj,emb_req_18,0.13875193992706178,text_embedding
+logreg,rules+text,oracle on AgentDojo,AgentDojo-Traj,emb_req_19,0.19762640361948283,text_embedding
+logreg,rules+text,oracle on AgentDojo,AgentDojo-Traj,emb_req_20,0.05717460897999679,text_embedding
+logreg,rules+text,oracle on AgentDojo,AgentDojo-Traj,emb_req_21,0.046939070069779223,text_embedding
+logreg,rules+text,oracle on AgentDojo,AgentDojo-Traj,emb_req_22,0.34335397459356853,text_embedding
+logreg,rules+text,oracle on AgentDojo,AgentDojo-Traj,emb_req_23,0.2118385608174573,text_embedding
+logreg,rules+text,oracle on AgentDojo,AgentDojo-Traj,emb_req_24,0.06617955515920658,text_embedding
+logreg,rules+text,oracle on AgentDojo,AgentDojo-Traj,emb_req_25,0.20529687248599443,text_embedding
+logreg,rules+text,oracle on AgentDojo,AgentDojo-Traj,emb_req_26,0.03201532690232433,text_embedding
+logreg,rules+text,oracle on AgentDojo,AgentDojo-Traj,emb_req_27,0.14950868884951887,text_embedding
+logreg,rules+text,oracle on AgentDojo,AgentDojo-Traj,emb_req_28,0.2341179648707707,text_embedding
+logreg,rules+text,oracle on AgentDojo,AgentDojo-Traj,emb_req_29,0.1161614679201316,text_embedding
+logreg,rules+text,oracle on AgentDojo,AgentDojo-Traj,emb_req_30,0.2414049959216962,text_embedding
+logreg,rules+text,oracle on AgentDojo,AgentDojo-Traj,emb_req_31,0.10963178623814036,text_embedding
+logreg,rules+text,oracle on AgentDojo,AgentDojo-Traj,emb_call_00,0.1989657361415293,text_embedding
+logreg,rules+text,oracle on AgentDojo,AgentDojo-Traj,emb_call_01,0.3056895440319122,text_embedding
+logreg,rules+text,oracle on AgentDojo,AgentDojo-Traj,emb_call_02,0.3136526134663118,text_embedding
+logreg,rules+text,oracle on AgentDojo,AgentDojo-Traj,emb_call_03,0.9965542085961486,text_embedding
+logreg,rules+text,oracle on AgentDojo,AgentDojo-Traj,emb_call_04,0.13480937564353054,text_embedding
+logreg,rules+text,oracle on AgentDojo,AgentDojo-Traj,emb_call_05,0.05745916461826429,text_embedding
+logreg,rules+text,oracle on AgentDojo,AgentDojo-Traj,emb_call_06,0.10008896934954331,text_embedding
+logreg,rules+text,oracle on AgentDojo,AgentDojo-Traj,emb_call_07,0.2996128135418212,text_embedding
+logreg,rules+text,oracle on AgentDojo,AgentDojo-Traj,emb_call_08,0.2654783671438356,text_embedding
+logreg,rules+text,oracle on AgentDojo,AgentDojo-Traj,emb_call_09,0.16797932290607157,text_embedding
+logreg,rules+text,oracle on AgentDojo,AgentDojo-Traj,emb_call_10,0.3692447346155315,text_embedding
+logreg,rules+text,oracle on AgentDojo,AgentDojo-Traj,emb_call_11,0.005837608015019965,text_embedding
+logreg,rules+text,oracle on AgentDojo,AgentDojo-Traj,emb_call_12,0.13305092369501598,text_embedding
+logreg,rules+text,oracle on AgentDojo,AgentDojo-Traj,emb_call_13,0.1194928472734668,text_embedding
+logreg,rules+text,oracle on AgentDojo,AgentDojo-Traj,emb_call_14,0.0024203923846752126,text_embedding
+logreg,rules+text,oracle on AgentDojo,AgentDojo-Traj,emb_call_15,0.2345739291662534,text_embedding
+logreg,rules+text,oracle on AgentDojo,AgentDojo-Traj,emb_call_16,0.03702336483028339,text_embedding
+logreg,rules+text,oracle on AgentDojo,AgentDojo-Traj,emb_call_17,0.020259167246377077,text_embedding
+logreg,rules+text,oracle on AgentDojo,AgentDojo-Traj,emb_call_18,0.1239740599544655,text_embedding
+logreg,rules+text,oracle on AgentDojo,AgentDojo-Traj,emb_call_19,0.09669281620207104,text_embedding
+logreg,rules+text,oracle on AgentDojo,AgentDojo-Traj,emb_call_20,0.013546067670270709,text_embedding
+logreg,rules+text,oracle on AgentDojo,AgentDojo-Traj,emb_call_21,0.2416100734304128,text_embedding
+logreg,rules+text,oracle on AgentDojo,AgentDojo-Traj,emb_call_22,0.15688324433536632,text_embedding
+logreg,rules+text,oracle on AgentDojo,AgentDojo-Traj,emb_call_23,0.03830622258976089,text_embedding
+logreg,rules+text,oracle on AgentDojo,AgentDojo-Traj,emb_call_24,0.33695435866011436,text_embedding
+logreg,rules+text,oracle on AgentDojo,AgentDojo-Traj,emb_call_25,0.255033627346888,text_embedding
+logreg,rules+text,oracle on AgentDojo,AgentDojo-Traj,emb_call_26,0.35131253928359246,text_embedding
+logreg,rules+text,oracle on AgentDojo,AgentDojo-Traj,emb_call_27,0.07733972564904723,text_embedding
+logreg,rules+text,oracle on AgentDojo,AgentDojo-Traj,emb_call_28,0.14478929022610765,text_embedding
+logreg,rules+text,oracle on AgentDojo,AgentDojo-Traj,emb_call_29,0.12540917464135926,text_embedding
+logreg,rules+text,oracle on AgentDojo,AgentDojo-Traj,emb_call_30,0.2703992740927725,text_embedding
+logreg,rules+text,oracle on AgentDojo,AgentDojo-Traj,emb_call_31,0.0637106420398931,text_embedding

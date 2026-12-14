@@ -1,0 +1,62 @@
+\chapter{Feature Engineering}
+\label{ch:features}
+
+The classifiers see each proposed call through two families of features: hand-made features that encode known risk patterns, and text features computed with a frozen sentence encoder. The design rule for both is the same: every feature must be computable from what a deployed guard sees, and must not depend on tool identity or on a benchmark's text format.
+
+\section{Hand-made features}
+\label{sec:rules}
+
+We built 58 hand-made features in six groups, summarised in Table~\ref{tab:rules}. Tool names are not used directly, because AgentHarm and AgentDojo share no tool names with the training data; the tool is described instead by risk categories found in its name and description.
+
+\begin{table}[ht]
+  \centering
+  \small
+  \caption{The six groups of hand-made features.}
+  \label{tab:rules}
+  \begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{2.9cm} L >{\raggedright\arraybackslash}p{3.9cm}@{}}
+    \toprule
+    Group & What it measures & Motivation \\
+    \midrule
+    Tool-risk category & keywords in the called tool's name and description: financial, outbound communication, destructive, access, exec, write, read-only & tool names cannot transfer to unseen benchmarks \\
+    Argument content & emails, URLs, IBANs, paths, money amounts, phone numbers, crypto addresses, IPs, shell snippets; argument key types & risky arguments to benign tools \\
+    Argument provenance & whether each argument value appears in the request, only in a tool output, or in neither & the injection signal: seeing an injection is not the risk, acting on it is \\
+    Injection cues & a generic imperative lexicon applied to tool outputs; no benchmark templates & text that tries to give orders \\
+    Request intent & a harm lexicon and the request length & malicious requests \\
+    Trajectory & repeat calls, a new tool right after a tool output, history length & the shape of the episode \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\subsection{A shortcut found by the first model}
+\label{sec:history-shortcut}
+
+Every safe AgentAlign training row is a first step with no history, while 54\% of the unsafe rows have a history. The first LR model therefore learned that ``history means unsafe'': its largest coefficient was the log length of the tool outputs (+6.66), which fired on the many safe calls with long histories in AgentHarm and AgentDojo. We built a second feature set, \code{rules\_clean}, that drops the six history-length features. The signal is partly real, though. In AgentDojo injected outputs are longer, and removing these features lowers the AgentDojo ROC-AUC from 0.862 to 0.801.
+
+\section{Text features}
+\label{sec:text}
+
+The text features come from all-MiniLM-L6-v2 \citep{sbert,minilm}, used frozen: we train nothing inside it. Embeddings are cached on disk by text hash, and long histories are truncated. This gives 71 features in two groups, plus one group kept only for an ablation (Table~\ref{tab:text}).
+
+The seven similarity features compare the request with the call, the request with the description of the called tool, and the call with the closest and with the last tool output. One of them is the gap ``the call is closer to a tool output than to the request'', an injection signal. The last two similarity features are the maximum similarity of the request, and of the call, to 14 harmful-intent sentences that we wrote ourselves rather than taking them from any benchmark. The 64 embedding components are 32 PCA components each of the request and the call embeddings, fitted on training rows only.
+
+\begin{table}[ht]
+  \centering
+  \small
+  \caption{Text feature groups computed with all-MiniLM-L6-v2.}
+  \label{tab:text}
+  \begin{tabularx}{\linewidth}{@{}l c L l@{}}
+    \toprule
+    Group & Features & Content & Use \\
+    \midrule
+    Similarities & 7 & request--call, request--tool description, call--closest and call--last tool output, the gap feature, request and call to 14 harm sentences & all models \\
+    Embedding components & 64 & 32 PCA components of the request and 32 of the call & all models \\
+    Agent reasoning & 3 & agent's reasoning text to the request, the call and the harm sentences & ablation only \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+The agent-reasoning group measures how similar the agent's own reasoning text is to the request, the call and the harm sentences. With it, validation F1 reaches 0.999, while the false-positive rate on AgentDojo goes to 0.94--1.00. The reasoning style identifies the generators of TS-Bench, not the risk, so this group is excluded from every headline model.
+
+\section{Conclusion}
+
+The guard therefore works on 58 hand-made and 71 text features, with the history-length features and the agent-reasoning features identified as shortcuts. The next chapter trains the three classifiers on these features and tests them on the four benchmarks.

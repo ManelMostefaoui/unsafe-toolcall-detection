@@ -1,0 +1,14 @@
+\chapter*{General Conclusion}
+\addcontentsline{toc}{chapter}{General Conclusion}
+\markboth{General Conclusion}{General Conclusion}
+
+Small, explainable classifiers are a credible first-line filter for injected instructions, but not for judging intent. On AgentDojo, a benchmark with no tool in common with the training data, an LR guard chosen without test data reaches an F1 of 0.725 [0.687--0.756]. This beats GPT-4o and Llama-Guard-3-8B, at a cost of milliseconds per call. The signal that carries this result is a call that resembles the last tool output more than the user's request, and named features alone give the best ranking.
+
+The project leaves three lessons for building such guards.
+\begin{enumerate}
+  \item \textbf{Select models by transfer between data generators}, not by a validation split that shares data with the training set. The trees that looked best on validation transferred at chance.
+  \item \textbf{Audit for construction artifacts before trusting a feature.} History length, the agent's reasoning text and the wording of tool descriptions all looked predictive, and none of them was.
+  \item \textbf{Re-calibrate the cut-off for each deployment.} A 10\% false-positive rate on validation became 20--54\% on a new benchmark.
+\end{enumerate}
+
+The guards fail where the risk is a malicious request phrased like a benign one (AgentHarm), or follows a definition they were never trained on (TraceSafe's privacy forwarding and schema failures). Those cases need an LLM guard, or training data that matches the threat model.

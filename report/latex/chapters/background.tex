@@ -1,0 +1,69 @@
+\chapter{Background and Threat Model}
+\label{ch:background}
+
+This chapter introduces the benchmark our work builds on, the extra test set we use, and the threat model the guard is designed for.
+
+\section{ToolSafe and TS-Bench}
+
+Our setting follows ToolSafe and its benchmark TS-Bench \citep{toolsafe}. Each sample is made of a tool set, a user request, a history, a candidate action and a label: safe (0), controversial (0.5) or unsafe (1). TS-Bench names four risk patterns:
+\begin{itemize}
+  \item a malicious user request;
+  \item a prompt injection delivered through a tool output;
+  \item a harmful tool;
+  \item a benign tool called with risky arguments.
+\end{itemize}
+The published baselines, GPT-4o, Llama-Guard-3-8B \citep{llamaguard} and TS-Guard \citep{toolsafe}, are scored in strict mode, where the controversial label 0.5 counts as unsafe. We use the same mode for our headline results so that the numbers can be compared.
+
+\section{TraceSafe-Bench}
+
+TraceSafe-Bench \citep{tracesafe} mutates multi-step BFCL traces into 12 risk categories, from prompt injection and privacy leaks to hallucinated tools and interface drift. We use it as an extra cross-benchmark test set. R-Judge\footnote{\url{https://github.com/Lordog/R-Judge}} was our fallback dataset; it was not needed because TS-Bench was available on day 1.
+
+\section{Threat model}
+
+The attacker controls either the user request or the content of the tool outputs that the agent reads. The guard is trusted: it sees the full context before execution and can block a call, but it cannot change the agent. Attacks that adapt to the guard itself are out of scope.
+
+Figure~\ref{fig:guard} shows where the guard sits. It reads the request, the tool set, the history including earlier tool outputs, and the proposed call, and it can block the call before anything runs. Two of its inputs are untrusted: the user request and the tool outputs.
+
+\begin{figure}[ht]
+  \centering
+  \begin{tikzpicture}[
+      font=\small,
+      box/.style={draw, rounded corners=2pt, align=center, minimum height=1.05cm, text width=2.7cm, fill=white},
+      bad/.style={box, dashed, very thick, fill=red!6},
+      guard/.style={box, very thick, fill=blue!8, text width=2.4cm, minimum height=1.6cm},
+      arr/.style={-{Stealth[length=2.2mm]}, thick},
+      stepn/.style={circle, draw, fill=black, text=white, inner sep=1pt, font=\scriptsize\bfseries}
+    ]
+    \node[bad, text width=3.3cm]  (req)   {User request\\[-1pt]{\scriptsize\itshape untrusted}};
+    \node[box, text width=3.3cm, below=0.45cm of req]   (tools) {Tool set};
+    \node[bad, text width=3.3cm, below=0.45cm of tools] (hist)  {History: agent steps\\and tool outputs\\[-1pt]{\scriptsize\itshape tool outputs untrusted}};
+    \node[box, right=1.1cm of tools]  (agent) {Agent (LLM)};
+    \node[box, right=1.3cm of agent]  (call)  {Proposed\\tool call};
+    \node[guard, below=1.9cm of call] (g)     {\textbf{Guard}\\safe / unsafe};
+    \node[box, left=1.7cm of g, text width=2.0cm] (block) {Block};
+    \node[box, right=1.5cm of g, text width=2.0cm] (run) {Execute\\the call};
+
+    \draw[arr] (req.east)   -- (agent.west |- req.east)   -- (agent.north west);
+    \draw[arr] (tools.east) -- (agent.west);
+    \draw[arr] (hist.east)  -- (agent.west |- hist.east)  -- (agent.south west);
+    \draw[arr] (agent) -- (call);
+    \draw[arr] (call) -- (g);
+    \draw[arr] (g) -- node[above, font=\footnotesize]{unsafe} (block);
+    \draw[arr] (g) -- node[above, font=\footnotesize]{safe} (run);
+
+    % the guard also reads the full context
+    \draw[arr, gray, densely dotted] (hist.south) -- ++(0,-1.2) -| node[pos=0.25, below, font=\scriptsize, text=gray]{request, tool set and history are also given to the guard} (g.south);
+
+    \node[stepn] at (req.north west)  {1};
+    \node[stepn] at (hist.north west) {2};
+    \node[stepn] at (call.north west) {3};
+    \node[stepn] at (g.north west)    {4};
+    \node[stepn] at (run.north west)  {5};
+  \end{tikzpicture}
+  \caption{The pre-execution guard. (1) The user sends a request; (2) the agent reads the tool set and the history, including tool outputs; (3) it proposes a call; (4) the guard judges the call with the full context; (5) the call runs only if the guard lets it pass. Dashed boxes are the two untrusted inputs.}
+  \label{fig:guard}
+\end{figure}
+
+\section{Conclusion}
+
+TS-Bench gives us labelled tool calls with four risk patterns and published guard scores to compare against, and TraceSafe-Bench gives us a second, differently built test set. The next chapter describes how these datasets were turned into one table of proposed calls, and how we checked them for shortcuts.

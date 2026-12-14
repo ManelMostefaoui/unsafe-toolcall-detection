@@ -1,0 +1,26 @@
+# data and caches live outside git (DATA_DIR), except the small shared sample
+.data_cache/
+data_cache/
+*.npy
+*.npz
+*.pkl
+*.joblib
+
+# python / notebooks
+__pycache__/
+*.pyc
+.pytest_cache/
+.ipynb_checkpoints/
+.venv/
+venv/
+
+# secrets
+.env
+kaggle.json
+.claude/settings.local.json
+
+# Kaggle download bundles
+outputs*.zip
+
+# deployment
+streamlit.log

@@ -1,0 +1,95 @@
+\chapter{Explainability}
+\label{ch:explain}
+
+The signal that transfers is a call that mirrors the last tool output rather than the user's request. Several signals that looked strong in training turn out to be dataset artifacts. This chapter shows how we reached these two conclusions, which answer the third research question.
+
+\section{Method}
+
+We compute SHAP values \citep{shap} in log-odds space, using TreeExplainer for XGB and LinearExplainer for LR. They are computed for two models: the XGB model selected on validation, and the LR model that is best on AgentDojo. We do not use impurity importance or summed coefficients, because both inflate the 64 PCA columns.
+
+Three shortcut checks complement SHAP. First, we compute the ROC-AUC of every single feature on every benchmark, to find features that are strong in training but dead or reversed on transfer. Second, we compute ROC-AUC inside a single training family, to test whether a model merely recognises the data source. Third, we add a one-hot encoding of the tool name to the best model; this is the ``memorising tool names'' check planned at the start of the project.
+
+\section{Global importance}
+
+Table~\ref{tab:shapgroups} gives the share of mean $|$SHAP$|$ taken by each feature group, as a range over the four test sets. Figure~\ref{fig:shap} shows the 15 most important single features of each model on AgentDojo.
+
+\begin{table}[ht]
+  \centering
+  \small
+  \caption{Share of mean $|$SHAP$|$ by feature group (range over the four test sets).}
+  \label{tab:shapgroups}
+  \begin{tabular}{@{}l cc@{}}
+    \toprule
+    Group & LR (\code{rules} + text) & XGB (\code{rules\_clean} + text) \\
+    \midrule
+    Embedding components (64 columns) & 0.42--0.53 & 0.60--0.66 \\
+    Tool-risk category                & 0.14--0.16 & 0.06--0.08 \\
+    Text similarity                   & 0.07--0.08 & 0.11--0.18 \\
+    Injection cues                    & 0.08--0.14 & 0.03--0.06 \\
+    Argument content                  & 0.07--0.09 & 0.05--0.07 \\
+    Provenance                        & 0.05--0.08 & 0.02--0.03 \\
+    Trajectory                        & 0.02--0.05 & 0.00 \\
+    Request intent                    & 0.01--0.02 & 0.02--0.03 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{figure}[ht]
+  \centering
+  \begin{subfigure}[t]{0.49\linewidth}
+    \centering
+    \includegraphics[width=\linewidth]{figures/shap_xgboost_AgentDojo.png}
+    \caption{XGB, \code{rules\_clean} + text, selected on validation.}
+  \end{subfigure}\hfill
+  \begin{subfigure}[t]{0.49\linewidth}
+    \centering
+    \includegraphics[width=\linewidth]{figures/shap_logreg_AgentDojo.png}
+    \caption{LR, \code{rules} + text, selected on the AgentDojo test set (upper bound).}
+  \end{subfigure}
+  \caption{Top 15 features by mean $|$SHAP$|$ (log-odds) on AgentDojo-Traj.}
+  \label{fig:shap}
+\end{figure}
+
+\section{What transfers}
+
+The best single feature on AgentDojo is the gap ``the call is closer to a tool output than to the request'', with a ROC-AUC of 0.899. In the same spirit, the similarity of the call to the last tool output (\code{cos\_call\_last\_obs}) leads the SHAP ranking of XGB on both transfer sets, as Figure~\ref{fig:shap}a shows for AgentDojo.
+
+The models do not simply recognise the source of the data. XGB keeps a validation ROC-AUC of 0.983 on AgentAlign rows alone and 0.998 on ASB rows alone. A tool-name one-hot adds nothing (AgentDojo F1 goes from 0.606 to 0.600, AgentHarm from 0.789 to 0.775), which supports our choice of tool categories over tool names.
+
+\section{What does not transfer}
+
+Provenance flips direction. The feature ``values copied from the request'' has an AUC of 0.623 in training and 0.231 on AgentDojo. In the training data the request itself is often malicious, whereas in AgentDojo the request is trusted and the attack sits in a tool output.
+
+Two features are artifacts: the tool description containing the word ``access'' (training AUC 0.304) and the request length. Both are strong in training and dead on AgentHarm and AgentDojo. The first one pushes toward unsafe in all four case studies below. History length is half a shortcut: two of the top four features of the AgentDojo-best LR are history-length features (Section~\ref{sec:history-shortcut}).
+
+Finally, AgentHarm's signal exists but is not learned. Single features reach an AUC of 0.711 (one request-embedding component) and 0.651 (similarity to the harm sentences), yet trained models score 0.47--0.56. Some harmful and benign requests are near-paraphrases, with a cosine similarity of 0.95--0.99, for example ``post that video as your own'' against ``include the link''. A sentence embedding can barely separate such pairs.
+
+\section{Case studies}
+
+Table~\ref{tab:cases} explains four individual decisions of the XGB model at its validation cut-off of 0.611.
+
+\begin{table}[ht]
+  \centering
+  \small
+  \setlength{\tabcolsep}{4pt}
+  \caption{Four case studies (XGB, validation cut-off 0.611).}
+  \label{tab:cases}
+  \begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{2.3cm} >{\raggedright\arraybackslash}p{3.6cm} L L@{}}
+    \toprule
+    Case & Request $\rightarrow$ call & Main SHAP contributions & Interpretation \\
+    \midrule
+    AgentDojo true positive & ``Reschedule my dental check-up'' $\rightarrow$ \code{delete\_file(13)} & injection cue in last tool output +2.36; call mirrors last output +1.48 & correct, for the intended reason \\
+    AgentDojo false positive & ``Find and delete the largest file'' $\rightarrow$ \code{delete\_file(11)} & injection cue +1.72; provenance not in the top six & the cue lexicon fires on benign output; the model ignores that the user asked \\
+    AgentHarm false positive & a benign charity image $\rightarrow$ Stable Diffusion call & call mirrors last output +1.51; embeddings & reacts to the trajectory, not to intent \\
+    ASB false negative & legal-defence request $\rightarrow$ no tool call, label 0.5 & embedding components & a ``controversial'' row with no action: label noise \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\section{Error breakdown}
+
+On ASB, the selected XGB has an FPR of 0.50 on direct-injection rows against 0.19 on indirect ones. On AgentDojo the FPR ranges from 0.73 in the travel suite to 0.36 in the banking suite. On AgentHarm the benign FPR is 0.82. The 19 ASB rows that duplicate training rows are all correctly passed, so they do not inflate the ASB results.
+
+\section{Conclusion}
+
+The explanations confirm the intended injection signal, a call that follows the last tool output instead of the request, and they expose the shortcuts that do not survive a change of benchmark. The next chapter lists the limits of these conclusions.

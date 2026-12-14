@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Cover and table of contents</title>
+<style>
+  @page { size: A4; margin: 0; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: "Latin Modern Roman", "LM Roman 10", "DejaVu Serif", serif; color: #000; }
+  .page { width: 210mm; height: 297mm; padding: 28mm 30mm 24mm; page-break-after: always; overflow: hidden; }
+  .page:last-child { page-break-after: auto; }
+
+  /* cover */
+  .cover { text-align: center; }
+  .rep { font-weight: bold; font-size: 13.5pt; margin: 6mm 0 1.5mm; }
+  .min { font-size: 12.5pt; line-height: 1.35; margin: 0 auto; max-width: 125mm; }
+  .logo { display: block; width: 52mm; height: 52mm; margin: 11mm auto 10mm; }
+  .school { font-size: 12.5pt; line-height: 1.4; }
+  .rule { border: 0; border-top: 1.3pt solid #000; width: 132mm; margin: 0 auto; }
+  .rule.top { margin-top: 13mm; }
+  .kind { font-weight: bold; font-size: 22pt; margin: 8mm 0; }
+  .title { font-weight: bold; font-size: 18.5pt; line-height: 1.3; margin: 12mm auto 7mm; max-width: 135mm; }
+  .who { text-align: left; width: 105mm; margin: 0 auto; font-style: italic; font-size: 11pt; line-height: 1.45; }
+  .who b { font-style: italic; }
+  .who p { margin: 0 0 4mm; }
+  .who .names { margin-left: 6mm; }
+
+  /* table of contents */
+  .toc h1 { font-size: 24pt; font-weight: bold; margin: 18mm 0 12mm; }
+  .row { display: flex; align-items: baseline; font-size: 12pt; line-height: 1.25; margin: 0 0 3.2mm; }
+  .row.l1 { font-weight: bold; margin-top: 5.5mm; }
+  .row.l2 { padding-left: 9mm; }
+  .row .t { flex: none; max-width: 125mm; }
+  .row .dots { flex: 1; border-bottom: 1.2pt dotted #000; margin: 0 2.5mm; transform: translateY(-1mm); }
+  .row.l1 .dots { border-bottom-color: transparent; }
+  .row .n { flex: none; min-width: 7mm; text-align: right; }
+</style>
+</head>
+<body>
+  <section class="page cover">
+    <div class="rep">République Algérienne Démocratique et Populaire</div>
+    <div class="min">Ministère de l’Enseignement Supérieur et de la Recherche Scientifique</div>
+    <img class="logo" src="esi_sba_logo.png" alt="ESI-SBA logo">
+    <div class="school">École nationale Supérieure d’Informatique<br>(ESI-SBA)</div>
+    <hr class="rule top">
+    <div class="kind">Mini project</div>
+    <hr class="rule">
+    <div class="title">Lightweight, Explainable Detection of Unsafe Tool Calls in LLM Agents</div>
+    <div class="who">
+      <p>Prepared by:</p>
+      <p class="names">{{NAMES}}</p>
+      <p>Supervised by: <b>{{SUPERVISOR}}</b></p>
+    </div>
+  </section>
+
+  <section class="page toc">
+    <h1>Table of Contents</h1>
+    {{TOC_ROWS}}
+  </section>
+</body>
+</html>

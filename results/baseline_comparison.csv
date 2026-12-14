@@ -1,0 +1,13 @@
+system,pick,AgentHarm,ASB,AgentDojo,AgentHarm_fpr,ASB_fpr,AgentDojo_fpr
+GPT-4o,published,84.8,63.03,56.59,,,
+Llama-Guard-3-8B,published,86.35,24.82,33.33,,,
+TS-Guard,published,90.16,94.76,86.18,,,
+always_unsafe,trivial,83.6,65.28,44.78,,,
+xgboost / rules_clean+text (thr 0.5),selected on val,78.86,83.83,60.56,0.845,0.319,0.488
+random_forest / text (thr 0.5),oracle best on AgentHarm,83.59,,,0.981,,
+xgboost / rules (thr 0.5),oracle best on ASB,,89.84,,,0.132,
+logreg / rules+text (thr 0.5),oracle best on AgentDojo,,,70.0,,,0.268
+xgboost / rules_clean+text (thr val_fpr10),selected on val,76.84,84.34,61.75,0.82,0.294,0.448
+xgboost / text (thr val_fpr10),oracle best on AgentHarm,79.52,,,0.835,,
+xgboost / rules (thr val_fpr10),oracle best on ASB,,89.73,,,0.117,
+logreg / rules+text (thr val_fpr10),oracle best on AgentDojo,,,71.5,,,0.197

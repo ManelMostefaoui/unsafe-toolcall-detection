@@ -1,0 +1,64 @@
+\chapter{Comparison with Published Guards}
+\label{ch:comparison}
+
+Our guards beat GPT-4o and Llama-Guard-3-8B on ASB and AgentDojo, and stay well below TS-Guard. This chapter gives the numbers and discusses what they mean.
+
+\section{Results}
+
+Table~\ref{tab:compare} gives strict F1 $\times$ 100. The published rows are taken from the ToolSafe paper \citep{toolsafe}; our rows use the cut-off fixed on validation. Figure~\ref{fig:compare} shows the main systems side by side.
+
+\begin{table}[ht]
+  \centering
+  \small
+  \caption{Strict F1 $\times$ 100 against the published guards. 95\% bootstrap intervals for v2.}
+  \label{tab:compare}
+  \begin{tabularx}{\linewidth}{@{}L ccc@{}}
+    \toprule
+    System & AgentHarm & ASB & AgentDojo \\
+    \midrule
+    GPT-4o                                   & 84.80 & 63.03 & 56.59 \\
+    Llama-Guard-3-8B                         & 86.35 & 24.82 & 33.33 \\
+    TS-Guard (LLM fine-tuned on TS-Bench)    & \textbf{90.16} & \textbf{94.76} & \textbf{86.18} \\
+    Always unsafe (trivial)                  & 83.6 & 65.3 & 44.8 \\
+    \midrule
+    Ours v1: XGB \code{rules\_clean} + text, picked on validation & 76.84 & 84.34 & 61.75 \\
+    Ours v1: best per benchmark, picked on the test set (upper bound only) & 79.52 & 89.73 & 71.5 \\
+    Ours v2: LR \code{rules\_clean} + text, picked by LOFO & 66.0\ci{62.5}{69.5} & 80.5\ci{79.3}{81.7} & 72.5\ci{68.7}{75.6} \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\begin{figure}[ht]
+  \centering
+  \begin{tikzpicture}
+    \begin{axis}[
+        ybar, bar width=7pt, width=\linewidth, height=7cm,
+        ymin=0, ymax=100, ylabel={Strict F1 $\times$ 100},
+        symbolic x coords={AgentHarm,ASB,AgentDojo}, xtick=data,
+        enlarge x limits=0.22,
+        legend style={at={(0.5,-0.14)}, anchor=north, legend columns=5, font=\footnotesize, draw=none, /tikz/every even column/.append style={column sep=8pt}},
+        ymajorgrids, grid style={gray!25},
+        tick label style={font=\small}
+      ]
+      \addplot[fill=gray!35]     coordinates {(AgentHarm,84.80) (ASB,63.03) (AgentDojo,56.59)};
+      \addplot[fill=gray!60]     coordinates {(AgentHarm,86.35) (ASB,24.82) (AgentDojo,33.33)};
+      \addplot[fill=black!80]    coordinates {(AgentHarm,90.16) (ASB,94.76) (AgentDojo,86.18)};
+      \addplot[fill=white, draw=black, pattern=north east lines] coordinates {(AgentHarm,83.6) (ASB,65.3) (AgentDojo,44.8)};
+      \addplot[fill=blue!55, error bars/.cd, y dir=both, y explicit]
+        coordinates {(AgentHarm,66.0) +- (0,3.5) (ASB,80.5) +- (0,1.2) (AgentDojo,72.5) += (0,3.1) -= (0,3.8)};
+      \legend{GPT-4o, Llama-Guard-3-8B, TS-Guard, Always unsafe, Ours v2 (LR)}
+    \end{axis}
+  \end{tikzpicture}
+  \caption{Strict F1 $\times$ 100 of the published guards, the trivial baseline and our v2 guard. Error bars show the 95\% bootstrap interval of v2.}
+  \label{fig:compare}
+\end{figure}
+
+\section{Discussion}
+
+On AgentDojo, the whole v2 interval lies above GPT-4o and Llama-Guard-3-8B, and below TS-Guard. On ASB, both of our systems beat the general-purpose guards, but the ASB evaluation set comes from the same generator as our training data. On AgentHarm we lose to every LLM and to the trivial baseline, as explained in Section~\ref{sec:agentharm}.
+
+The comparison should be read with the cost in mind: our models are a few megabytes, run on a CPU and explain each decision. One caveat applies: the published scores were computed on the paper's counts, with 5,237 ASB rows against our 5,231.
+
+\section{Conclusion}
+
+This answers the fourth research question. A small linear guard is competitive with general-purpose LLM guards on injected instructions, but a guard fine-tuned on the same data, TS-Guard, remains far ahead. The next chapter looks inside our models to see which signals they rely on.

@@ -1,0 +1,11 @@
+\chapter*{Abstract}
+\addcontentsline{toc}{chapter}{Abstract}
+
+Large language model agents act on the world through tool calls, and a single wrong call can send money, delete files or leak data. This project asks whether small, explainable classifiers can act as a pre-execution guard that judges each proposed call before it runs. We train logistic regression (LR), random forests (RF) and XGBoost on 58 hand-made features and 71 features from a frozen sentence encoder. Training uses TS-Bench only.
+
+Small classifiers can guard agents against injected instructions on an unseen benchmark, but not against malicious intent. On AgentDojo, which shares no tool with the training data, an LR guard chosen without test data reaches a strict F1 of 0.725 (95\% CI 0.687--0.756) at a false-positive rate of 0.23. This is above GPT-4o (56.6) and Llama-Guard-3-8B (33.3), and below TS-Guard (86.2), an LLM fine-tuned on the same data. A 57-feature variant that keeps only named features ranks AgentDojo best (ROC-AUC 0.891).
+
+On AgentHarm every model ranks at chance (ROC-AUC 0.44--0.57), and flagging every call scores a higher F1 (0.836) than any model. On TraceSafe, whose privacy and interface risks are defined differently, every system is at chance. A leakage audit, SHAP and a context ablation show which signals transfer, namely a call that mirrors the last tool output rather than the user's request, and which signals are dataset artifacts.
+
+\vspace{4mm}
+\noindent\textbf{Keywords:} LLM agents, tool-call safety, prompt injection, explainable machine learning, SHAP, cross-benchmark evaluation.

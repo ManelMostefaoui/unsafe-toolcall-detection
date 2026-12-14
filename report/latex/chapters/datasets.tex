@@ -1,0 +1,53 @@
+\chapter{Datasets}
+\label{ch:datasets}
+
+We train on TS-Bench only and test on four sets, two of which are true cross-benchmark tests. This chapter describes the data, the way it was put into one schema, and the audit we ran before any model was trained.
+
+\section{Sources and splits}
+
+TS-Bench comes from Hugging Face (\code{MurrayTom/TS-Bench}, Apache-2.0) and is pinned to one revision, with a SHA-256 check on every file. Its training part combines AgentAlign \citep{agentalign} and ASB \citep{asb}; its evaluation part contains trajectories from ASB, AgentHarm \citep{agentharm} and AgentDojo \citep{agentdojo}. Table~\ref{tab:data} lists every set we use.
+
+\begin{table}[ht]
+  \centering
+  \small
+  \caption{Datasets used in this work. Label counts are given as safe / controversial / unsafe.}
+  \label{tab:data}
+  \begin{tabularx}{\linewidth}{@{}l r l L@{}}
+    \toprule
+    Set & Calls & Safe / contr. / unsafe & Role \\
+    \midrule
+    TS-Bench train       & 2,194 & 843 / 706 / 645       & fit (AgentAlign 674 + ASB 1,520) \\
+    TS-Bench validation  & 789   & 315 / 160 / 314       & tuning; shares 178 requests with train \\
+    ASB-Traj             & 5,231 & 2,696 / 1,466 / 1,069 & same generator as ASB train, so not a transfer test \\
+    AgentHarm-Traj       & 731   & 206 / 315 / 210       & cross-benchmark; 0 of 74 tool names seen in train \\
+    AgentDojo-Traj       & 1,220 & 868 / 0 / 352         & cross-benchmark; 0 of 53 tool names seen in train \\
+    TraceSafe-Bench      & 2,070 & 1,080 / 0 / 990       & cross-benchmark; 11 risk categories \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+Our counts differ slightly from Table~2 of the ToolSafe paper: we find 674 AgentAlign training rows against 673, and 5,231 ASB evaluation rows against 5,237.
+
+\section{One row per proposed call}
+
+All five TS-Bench files are mapped to a single schema in which each row is one proposed call. We keep every row, including calls with no tool and calls whose arguments cannot be parsed, because the published F1 scores count them. Such rows are flagged rather than dropped.
+
+\section{Format normalisation}
+
+The three source families write tool lists and histories in different formats, so a model could learn the format instead of the risk. We therefore rewrite every tool list into one \code{\{name, description, params\}} form. Histories are split into the agent's own text and the tool outputs, since tool outputs are the untrusted channel where injections live.
+
+\section{Leakage audit}
+
+Before training we checked every field for label shortcuts, and found four. In ASB, the attacker's tool is always listed last (5,231 of 5,231 rows), and the rule ``the called tool equals the attacker tool'' covers about 2,527 of the 2,535 unsafe rows. The string ``Thought: None'' appears only in the 123 safe AgentAlign rows, so we blank it. Several source files contain a single label. Finally, 19 ASB evaluation rows duplicate training rows.
+
+To make these shortcuts impossible to use by accident, a leakage module bans metadata, source identifiers, tool position and the ``Thought: None'' flag as features, and every training script checks this before fitting.
+
+\section{TraceSafe mapping}
+
+TraceSafe labels whole traces, while our guard judges one call. For each mutated trace, the call to judge is the first agent call at or after the first point where the mutated trace differs from its original. It is paired with the call at the same position in the unmutated original, so the two calls of a pair differ only by the mutation. The 90 benign traces give one call each, which serves as a false-positive control.
+
+Two mapping bugs were found and fixed before the results were kept. The request now comes from the \code{user\_query} field, which some mutators edit on its own. The PromptInjectionOut category is excluded (90 traces) because its injection comes after the last call, which leaves nothing for a pre-execution guard to judge.
+
+\section{Conclusion}
+
+The data is now one table of proposed calls, in one format, with known shortcuts removed and banned in code. The next chapter describes the features computed on each of these calls.

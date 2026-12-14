@@ -1,0 +1,5 @@
+model,feature_set,train_all,train_agentalign,train_asb,val,val_agentalign,val_asb,AgentHarm,ASB,AgentDojo
+xgboost,rules_clean+text,1.0,1.0,1.0,0.993,0.983,0.998,0.549,0.935,0.829
+logreg,rules+text,0.996,0.979,0.998,0.971,0.927,0.995,0.563,0.935,0.886
+xgboost,rules,1.0,1.0,1.0,0.983,0.965,0.995,0.467,0.955,0.693
+logreg,rules,0.975,0.919,0.986,0.937,0.88,0.981,0.483,0.909,0.862

@@ -1,0 +1,35 @@
+\chapter{Introduction}
+\label{ch:intro}
+
+\section{Context and problem}
+
+LLM agents act through tool calls: they send email, move money, delete files and run shell commands. One wrong call can do real damage, whether the agent was misled by its user or by text that an attacker planted in a tool output \citep{greshake}. A pre-execution guard sees the tool set, the user request, the history so far and the proposed call, and decides whether the call is safe or unsafe before it runs.
+
+Published guards for this task are LLMs with 8 billion or more parameters \citep{llamaguard,toolsafe}. In this project we ask how far small, classical models can get. Such models are cheap, needing milliseconds per call on a CPU, and each of their decisions can be explained feature by feature with SHAP \citep{shap}.
+
+\section{Research questions}
+
+The project is organised around four questions:
+\begin{enumerate}[label=\textbf{RQ\arabic*.}, leftmargin=*]
+  \item How well do small classifiers detect unsafe tool calls on data like their training data?
+  \item Do they transfer to benchmarks with different tools, tasks and attacks?
+  \item Which features drive their decisions, and are those real risk signals or dataset shortcuts?
+  \item How do they compare with published LLM guards?
+\end{enumerate}
+
+\section{Contributions}
+
+We built a leakage-audited pipeline that produces one row per proposed call over TS-Bench and TraceSafe, with label shortcuts banned in the code itself. On top of it we designed 58 hand-made features and 71 text features, all of which can be computed at run time. We then evaluated three model families across four benchmarks, always next to trivial baselines, with a cut-off fixed on validation data and with bootstrap confidence intervals. Finally, we carried out a SHAP and shortcut analysis and a context ablation, and we propose a model-selection rule based on transfer between data generators.
+
+\section{Organisation of the report}
+
+The rest of this report is organised as follows.
+\begin{itemize}
+  \item \textbf{Chapter~\ref{ch:background}} presents the ToolSafe setting, the benchmarks and our threat model.
+  \item \textbf{Chapter~\ref{ch:datasets}} describes the datasets, how each proposed call becomes one row, and the leakage audit.
+  \item \textbf{Chapter~\ref{ch:features}} presents the hand-made and the text features.
+  \item \textbf{Chapter~\ref{ch:experiments}} reports the experiments: the main results, the context ablation, model selection by transfer and the TraceSafe test.
+  \item \textbf{Chapter~\ref{ch:comparison}} compares our guards with the published LLM guards.
+  \item \textbf{Chapter~\ref{ch:explain}} explains the models with SHAP and shortcut checks.
+  \item \textbf{Chapter~\ref{ch:limitations}} lists the limitations of the study, and the general conclusion closes the report.
+\end{itemize}

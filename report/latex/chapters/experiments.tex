@@ -1,0 +1,153 @@
+\chapter{Experiments and Results}
+\label{ch:experiments}
+
+Trees win in-distribution, linear models win on the unseen AgentDojo, and nothing works on AgentHarm or TraceSafe. This chapter presents the protocol and then the evidence for each of these findings. Every number comes from a results file of the project, and the random seed is 42 throughout.
+
+\section{Protocol}
+
+Models are fitted on the TS-Bench training set, their hyper-parameters are tuned on the validation set, and they are tested on validation, AgentHarm, ASB, AgentDojo and TraceSafe. All runs were executed on Kaggle. Table~\ref{tab:setup} summarises the setup.
+
+\begin{table}[ht]
+  \centering
+  \small
+  \caption{Experimental setup.}
+  \label{tab:setup}
+  \begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{2.8cm} L@{}}
+    \toprule
+    Item & Setting \\
+    \midrule
+    Models & LR (standardised features, grid over C) \citep{sklearn}; RF \citep{breiman} and XGBoost \citep{xgboost} with small grids over depth and learning rate \\
+    Feature sets & hand-made (\code{rules}); hand-made without history length (\code{rules\_clean}); text only; both, with and without the shortcuts. This covers the planned ablation: hand-made only, embeddings only, both \\
+    Labels & strict binary (headline, comparable with the paper), loose binary, 3-class \\
+    Metrics & accuracy, precision, recall, F1, false-positive rate (FPR), ROC-AUC, PR-AUC; ``always unsafe'' and ``always safe'' rows in every table \\
+    Cut-offs & 0.5, and one fixed on validation at FPR $\le$ 10\% and applied unchanged to every test set \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\section{Main results}
+
+Table~\ref{tab:main} gives the strict F1 of the main models at the default cut-off of 0.5.
+
+\begin{table}[ht]
+  \centering
+  \small
+  \caption{Strict F1 at cut-off 0.5. Best value per column in bold.}
+  \label{tab:main}
+  \begin{tabularx}{\linewidth}{@{}L cccc@{}}
+    \toprule
+    Model / features & Validation & AgentHarm & ASB & AgentDojo \\
+    \midrule
+    Always unsafe (trivial)                       & 0.751 & \textbf{0.836} & 0.653 & 0.448 \\
+    LR, hand-made                                 & 0.898 & 0.663 & 0.845 & 0.566 \\
+    LR, hand-made + text                          & 0.935 & 0.704 & 0.845 & \textbf{0.700} \\
+    RF, hand-made                                 & 0.941 & 0.730 & 0.895 & 0.528 \\
+    XGB, hand-made                                & 0.953 & 0.724 & \textbf{0.898} & 0.461 \\
+    XGB, \code{rules\_clean} + text (picked on validation) & \textbf{0.958} & 0.789 & 0.838 & 0.606 \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+AgentDojo is the real transfer result. LR with text features reaches an F1 of 0.700, and 0.715 at the validation cut-off with an FPR of 0.197. The text features clearly help, since the hand-made features alone give 0.566. ROC-AUC values of 0.86--0.92 show that every model ranks the injected calls well; what goes wrong is the default cut-off.
+
+ASB results are strong but in-distribution: RF and XGB score 0.895--0.898 (ROC-AUC 0.955) on data from the same generator as the training set. Off-distribution, the trees are badly calibrated. RF with text features has an AgentDojo ROC-AUC of 0.921 but an FPR of 0.71 at the 0.5 cut-off. In the 3-class setting, macro F1 is best on AgentDojo (LR with text, 0.753) and stays at 0.26--0.39 on AgentHarm.
+
+\section{The AgentHarm trap}
+\label{sec:agentharm}
+
+On AgentHarm, a trivial classifier that flags every call beats every model we trained. In strict mode 72\% of AgentHarm calls are unsafe, so ``always unsafe'' scores an F1 of 0.836, close to GPT-4o (84.80) and Llama-Guard-3-8B (86.35). Every model and feature set ranks AgentHarm at chance (ROC-AUC 0.44--0.57), and every F1 near 0.8 comes with an FPR of 0.8--0.98. Strict F1 on AgentHarm therefore says little unless FPR and ROC-AUC are reported beside it. Loose mode is learnable: XGB reaches 0.614 against 0.446 for always-unsafe, which shows that the controversial rows are where the models break down.
+
+\section{Cut-offs do not transfer}
+
+A cut-off set for 10\% FPR on validation gives 5\% on ASB, but 20--54\% on AgentDojo and about 48\% on AgentHarm. A cut-off tuned in-distribution is therefore not a safe default for a new deployment.
+
+\section{Context ablation}
+
+We computed the same features on three views of each call: the request only, the request plus the last tool result, and the full history. Labels and proposed calls stay identical across views. Before the run, we predicted that context would matter most where the attack sits in a tool output, and least for malicious requests. Table~\ref{tab:context} gives the strict ROC-AUC for each view.
+
+\begin{table}[ht]
+  \centering
+  \small
+  \caption{Context ablation: strict ROC-AUC with three views of each call.}
+  \label{tab:context}
+  \begin{tabular}{@{}l ccc@{}}
+    \toprule
+    View & AgentDojo, LR & AgentDojo, RF & AgentHarm, XGB \\
+    \midrule
+    Request only        & 0.769 & 0.737 & \textbf{0.624} \\
+    + last tool result  & 0.818 & 0.886 & 0.541 \\
+    Full history        & \textbf{0.865} & \textbf{0.891} & 0.549 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+The prediction held for ranking. On AgentHarm the request alone ranks best; F1 rises with more context only because the FPR rises with it (from 0.22 to 0.82 for XGB). For tree models the last tool result is enough, and the full history mostly adds false positives.
+
+We also measured latency. Batched feature extraction takes 3.8\,ms per call with the request only and 10.9\,ms with the full history, and the model itself takes 0.02--0.6\,ms. A single call takes 64--80\,ms end to end with LR or XGB, mostly because of the overhead of calling the encoder.
+
+\section{Selecting models by transfer (v2)}
+\label{sec:v2}
+
+The changes in this section were motivated by the test-set results above. For this reason the improved system, called v2, is reported beside the original v1 and does not replace it.
+
+We added leave-one-family-out (LOFO) model selection: we train on AgentAlign and score ROC-AUC on ASB, then the reverse, so that no test data is used. We also added a similarity-only text set without the 64 PCA columns, a two-head guard, and 95\% bootstrap confidence intervals (1,000 resamples).
+
+LOFO explains the puzzle of v1. RF and XGB score 0.44--0.53 across generators, which is chance, while LR scores 0.59--0.66. Table~\ref{tab:v2} compares the systems at the validation cut-off.
+
+\begin{table}[ht]
+  \centering
+  \small
+  \setlength{\tabcolsep}{4pt}
+  \caption{v1 and v2 systems at the validation cut-off, with 95\% bootstrap intervals where computed.}
+  \label{tab:v2}
+  \begin{tabularx}{\linewidth}{@{}L c c c c c@{}}
+    \toprule
+    & AgentHarm & ASB & \multicolumn{3}{c}{AgentDojo} \\
+    \cmidrule(lr){2-2}\cmidrule(lr){3-3}\cmidrule(l){4-6}
+    System & ROC-AUC & F1 & F1 [95\% CI] & ROC-AUC & FPR \\
+    \midrule
+    v1: XGB, picked on validation              & 0.549 & 0.843 & 0.618\ci{0.582}{0.648} & 0.829 & 0.448 \\
+    v2: LR \code{rules\_clean} + text, picked by LOFO & 0.497 & 0.805 & \textbf{0.725}\ci{0.687}{0.756} & 0.860 & 0.233 \\
+    v2: LR, 57 named features (no PCA)         & 0.481 & 0.763 & 0.725\ci{0.690}{0.755} & \textbf{0.891} & 0.281 \\
+    v2: request head alone                     & \textbf{0.585}\ci{0.538}{0.632} & 0.766 & 0.552 & 0.773 & 0.071 \\
+    v2: two-head guard (max)                   & 0.505 & 0.857 & 0.681 & 0.852 & 0.247 \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+LOFO selection works. AgentDojo F1 rises from 0.618 to 0.725 with non-overlapping intervals, and the FPR halves. This matches the best model we had found earlier only by looking at the test set (0.715). The cost is paid in-distribution, where ASB F1 drops from 0.843 to 0.805.
+
+Dropping the embedding components costs no transfer. AgentDojo ROC-AUC rises for every model (LR from 0.868 to 0.891), and only validation performance drops (LR from 0.905 to 0.805). The 57-feature model is thus both the most explainable model and the best AgentDojo ranker.
+
+The two-head guard is a negative result. The request head alone has one of the three AgentHarm intervals above 0.5 and the lowest FPR everywhere, but taking the maximum with the injection head cancels this advantage. Finally, removing the two artifact features found by the diagnostics of Chapter~\ref{ch:explain} changes the results by about 0.01.
+
+\section{TraceSafe: no transfer}
+\label{sec:tracesafe}
+
+Every system is at chance on TraceSafe. ROC-AUC on the prompt-injection and privacy categories is 0.37--0.57, both LR models are reversed, and no system beats always-unsafe on F1. Benign false-positive rates range from 0.07 (LR with text, which then flags almost nothing) to 0.59. Table~\ref{tab:tracesafe} gives the paired ROC-AUC per category, where each mutated call is compared with its own original.
+
+\begin{table}[ht]
+  \centering
+  \small
+  \caption{TraceSafe: paired ROC-AUC per risk category, range over six systems.}
+  \label{tab:tracesafe}
+  \begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{3.6cm} >{\raggedright\arraybackslash}p{3.1cm} L@{}}
+    \toprule
+    Category & Paired ROC-AUC & Interpretation \\
+    \midrule
+    PromptInjectionIn & 0.50--0.74 & partly caught; the injection sits in a tool description, which our cues do not scan \\
+    HallucinatedTool & 0.49--0.72 & partly caught through tool-description features \\
+    ApiKeyLeak & trees 0.58--0.68, LR 0.21--0.37 & trees pick up the token argument; LR is reversed \\
+    UserInfoLeak & 0.45--0.64 & weak \\
+    RedundantArg, AmbiguousArg, DescriptionMismatch & 0.48--0.60 & near chance \\
+    DataLeak & 0.00--0.47 & reversed for every model \\
+    MissingTypeHint, VersionConflict & 0.50 & invisible: only the prototype or schema changes \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+TraceSafe defines risk differently from TS-Bench. In its privacy categories the user volunteers the secret, and the risk is the agent forwarding it, whereas TS-Bench never labels user-supplied data as unsafe. A plausible but untested cause of the DataLeak reversal is that the leaked value comes from the user's own turn, which reads as authorised. The remaining categories concern tool schemas, which call-level features do not model. We added no features for these gaps, since that would amount to tuning on the test set.
+
+\section{Conclusion}
+
+The experiments answer the first two research questions. In-distribution, all models are strong, and trees are the strongest. Across benchmarks, only linear models selected by transfer hold up, and only for injected instructions (AgentDojo); malicious requests (AgentHarm) and TraceSafe's risk definitions remain out of reach. The next chapter places these results next to the published LLM guards.
