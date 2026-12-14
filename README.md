@@ -143,4 +143,3 @@ python -m pytest tests
 ## Author
 
 **Manel Mostefaoui**: cybersecurity engineering student, ESI Sidi Bel Abbès.
-Made for the *AI for Cybersecurity* module, December 2026.
